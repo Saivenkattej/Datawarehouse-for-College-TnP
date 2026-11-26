@@ -1,0 +1,140 @@
+{% extends 'tnp/base.html' %}
+
+{% block title %}Data Ingestion | Campus Data Hub{% endblock %}
+{% block page_title %}Data Ingestion{% endblock %}
+{% block page_intro %}Upload tabular files with any column names. Cleaned rows are retained and profiled; recognized placement fields also update the standard metrics.{% endblock %}
+
+{% block content %}
+<div class="ingestion-layout">
+    <section class="panel upload-panel">
+        <span class="eyebrow">Start a pipeline run</span>
+        <h2>Import a source dataset</h2>
+        <p>Upload tabular data even when its columns do not match the standard student, company, or placement schema. Use the preview to map custom headers, check quality, then import under the selected department and opportunity type.</p>
+        <form method="post" enctype="multipart/form-data" class="upload-form">
+            {% csrf_token %}
+            <label class="file-drop" for="source-file"><span class="upload-symbol">↑</span><strong>Choose a data file</strong><span>CSV, TSV, Excel, JSON, or JSONL · up to 50 MB</span><input id="source-file" type="file" name="file" accept=".csv,.tsv,.xlsx,.xls,.xlsm,.json,.jsonl,.ndjson" required></label>
+            <label class="year-field" for="upload-department"><span>Department represented in this dataset</span><input id="upload-department" type="text" name="department" list="department-options" maxlength="100" placeholder="Select or enter a department" required><datalist id="department-options">{% for department in departments %}<option value="{{ department }}">{% endfor %}</datalist><small>Choose an existing department or enter a new one.</small></label>
+            <label class="year-field" for="opportunity-type"><span>Opportunity type</span><select id="opportunity-type" name="opportunity_type" required><option value="">Choose internships or jobs</option><option value="internship">Internships</option><option value="job">Jobs</option></select></label>
+            <label class="year-field" for="passed-out-year"><span>Passed-out year <small>(optional)</small></span><input id="passed-out-year" type="number" name="passed_out_year" min="1900" max="2100" step="1" placeholder="e.g. 2025"><small>Used when no passed-out or graduation-year field is present. Class-level values in a generic year column are preserved as study year.</small></label>
+            <input id="column-mapping-json" type="hidden" name="column_mapping" value="{}">
+            <div id="upload-preview" class="panel upload-preview" hidden aria-live="polite"></div>
+            <div class="upload-actions"><button id="preview-button" type="button" class="button button-secondary">Preview cleaned data</button><button id="import-button" type="submit" disabled>Profile and load dataset</button></div>
+        </form>
+    </section>
+    <aside class="panel schema-panel">
+        <span class="eyebrow">Automatic and manual field mapping</span>
+        <h2>Common placement fields</h2>
+        <div class="schema-item"><span class="schema-dot blue"></span><div><strong>Students</strong><p>roll_no, name, department, year, cgpa</p></div></div>
+        <div class="schema-item"><span class="schema-dot orange"></span><div><strong>Companies</strong><p>company_name, industry, location</p></div></div>
+        <div class="schema-item"><span class="schema-dot blue"></span><div><strong>Placements</strong><p>roll_no, company_name, package_lpa, placement_year</p></div></div>
+        <p class="schema-note">Any other columns remain available in the data catalog with row counts and quality profiles. Placement rows update hiring metrics when their student and company records exist.</p>
+    </aside>
+</div>
+<script>
+(() => {
+    const form = document.querySelector('.upload-form');
+    const previewButton = document.getElementById('preview-button');
+    const importButton = document.getElementById('import-button');
+    const preview = document.getElementById('upload-preview');
+    const mappingInput = document.getElementById('column-mapping-json');
+    document.getElementById('source-file').addEventListener('change', () => {
+        mappingInput.value = '{}';
+        invalidate();
+    });
+    const warehouseFields = [
+        ['roll_no', 'Student roll number'], ['name', 'Student name'],
+        ['department', 'Department'], ['year', 'Student or passed-out year'],
+        ['cgpa', 'CGPA'], ['email', 'Email'], ['company_name', 'Company name'],
+        ['industry', 'Industry'], ['location', 'Company location'],
+        ['package_lpa', 'Package or stipend (LPA)'], ['package_rupees', 'Package (rupees)'],
+        ['placement_year', 'Placement year'], ['placement_status', 'Placement status']
+    ];
+    let previewReady = false;
+    const invalidate = () => { previewReady = false; importButton.disabled = true; };
+    form.querySelectorAll('input, select').forEach((field) => field.addEventListener('change', invalidate));
+    form.addEventListener('input', invalidate);
+    form.addEventListener('change', (event) => {
+        if (!event.target.matches('[data-source-column]')) { invalidate(); return; }
+        const mapping = {};
+        form.querySelectorAll('[data-source-column]').forEach((select) => {
+            if (select.value) mapping[select.dataset.sourceColumn] = select.value;
+        });
+        mappingInput.value = JSON.stringify(mapping);
+        invalidate();
+    });
+    const addText = (parent, tag, value, className) => {
+        const element = document.createElement(tag);
+        if (className) element.className = className;
+        element.textContent = value == null ? '' : String(value);
+        parent.appendChild(element);
+        return element;
+    };
+    const renderMapping = (columns) => {
+        const mapping = JSON.parse(mappingInput.value || '{}');
+        const section = document.createElement('section'); section.className = 'column-mapping-section';
+        addText(section, 'h3', 'Map columns to warehouse fields');
+        addText(section, 'p', 'Optional: assign unfamiliar column names to a standard field, then preview again before importing.', 'login-help');
+        const list = document.createElement('div'); list.className = 'column-mapping-list';
+        columns.forEach((column) => {
+            const row = document.createElement('label'); row.className = 'column-mapping-row';
+            addText(row, 'span', column);
+            const select = document.createElement('select'); select.dataset.sourceColumn = column;
+            const keep = document.createElement('option'); keep.value = ''; keep.textContent = 'Keep source column'; select.appendChild(keep);
+            warehouseFields.forEach(([value, label]) => {
+                const option = document.createElement('option'); option.value = value; option.textContent = label;
+                select.appendChild(option);
+            });
+            select.value = mapping[column] || '';
+            row.appendChild(select); list.appendChild(row);
+        });
+        section.appendChild(list); preview.appendChild(section);
+    };
+    previewButton.addEventListener('click', async () => {
+        invalidate();
+        preview.hidden = false;
+        preview.replaceChildren();
+        addText(preview, 'p', 'Cleaning and profiling file…', 'login-help');
+        previewButton.disabled = true;
+        try {
+            const response = await fetch('{% url "preview_upload" %}', {
+                method: 'POST', body: new FormData(form),
+                headers: {'X-Requested-With': 'XMLHttpRequest'}
+            });
+            const result = await response.json();
+            preview.replaceChildren();
+            if (!response.ok) throw new Error(result.error || 'Could not preview this file.');
+            addText(preview, 'h3', 'Cleaned data preview');
+            addText(preview, 'p', `${result.dataset_type} · ${result.loaded_rows} rows ready · ${result.rejected_rows} empty rows skipped · ${result.duplicate_rows} duplicates removed · ${result.missing_values} missing values`, 'login-help');
+            addText(preview, 'h3', 'Warehouse quality checks');
+            const checks = document.createElement('ul'); checks.className = 'quality-check-list';
+            (result.quality_checks || []).forEach((check) => {
+                const item = document.createElement('li'); item.className = `quality-${check.status}`;
+                const label = document.createElement('strong'); label.textContent = `${check.label}: `;
+                item.appendChild(label); item.appendChild(document.createTextNode(check.detail)); checks.appendChild(item);
+            });
+            preview.appendChild(checks);
+            addText(preview, 'p', `Columns (${result.column_count}): ${result.columns.join(', ')}`, 'login-help');
+            renderMapping(result.columns);
+            const rows = result.sample_rows || [];
+            if (rows.length) {
+                const wrap = document.createElement('div'); wrap.className = 'table-wrap';
+                const table = document.createElement('table');
+                const head = document.createElement('thead'); const headerRow = document.createElement('tr');
+                result.columns.forEach((column) => addText(headerRow, 'th', column));
+                head.appendChild(headerRow); table.appendChild(head);
+                const body = document.createElement('tbody');
+                rows.forEach((row) => { const tr = document.createElement('tr'); result.columns.forEach((column) => addText(tr, 'td', row[column])); body.appendChild(tr); });
+                table.appendChild(body); wrap.appendChild(table); preview.appendChild(wrap);
+            }
+            previewReady = true; importButton.disabled = false;
+            addText(preview, 'p', 'Review the sample, then load this file to update the warehouse.', 'login-help');
+        } catch (error) {
+            preview.replaceChildren(); addText(preview, 'p', error.message, 'notice');
+        } finally { previewButton.disabled = false; }
+    });
+    form.addEventListener('submit', (event) => {
+        if (!previewReady) { event.preventDefault(); }
+    });
+})();
+</script>
+{% endblock %}

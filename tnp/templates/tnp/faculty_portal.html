@@ -1,0 +1,13 @@
+{% extends 'tnp/base.html' %}
+
+{% block title %}{{ department }} Faculty Workspace | Campus Data Hub{% endblock %}
+{% block page_title %}{{ department }} department workspace{% endblock %}
+{% block page_intro %}Student and placement records for your assigned department.{% endblock %}
+
+{% block content %}
+<section class="cards"><article class="card"><h3>Students in {{ department }}</h3><p>{{ student_count }}</p></article><article class="card"><h3>Students with placements</h3><p>{{ placed_count }}</p></article></section>
+<section class="panel table-panel"><div class="panel-heading"><div><span class="eyebrow">Department records</span><h2>Students and placement outcomes</h2></div></div><div class="table-wrap"><table>
+    <thead><tr><th>Roll number</th><th>Student</th><th>Passed-out year</th><th>CGPA</th><th>Placement records</th></tr></thead>
+    <tbody>{% for student in students %}<tr><td>{{ student.roll_no }}</td><td>{{ student.name }}</td><td>{{ student.year }}</td><td>{{ student.cgpa|floatformat:2 }}</td><td class="placement-list">{% for placement in student.directory_placements %}<span><strong>{{ placement.company.company_name }}</strong> · {{ placement.package_lpa|floatformat:2 }} LPA · {{ placement.placement_year }} · {{ placement.status }}</span>{% empty %}<span class="muted-text">No placement recorded</span>{% endfor %}</td></tr>{% empty %}<tr><td colspan="5" class="empty-state">No student records are assigned to this department yet.</td></tr>{% endfor %}</tbody>
+</table></div></section>
+{% endblock %}

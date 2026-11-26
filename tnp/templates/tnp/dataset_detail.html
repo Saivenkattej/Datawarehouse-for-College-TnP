@@ -1,0 +1,26 @@
+{% extends 'tnp/base.html' %}
+
+{% block title %}{{ dataset.filename }} | Data Catalog{% endblock %}
+{% block page_title %}{{ dataset.filename }}{% endblock %}
+{% block page_intro %}{{ dataset.department|default:"Department not specified" }} · {{ dataset.get_opportunity_type_display|default:"Opportunity not specified" }} · {{ dataset.data_domain|title }} domain · imported {{ dataset.created_at|date:"d M Y, H:i" }}.{% endblock %}
+
+{% block content %}
+<section class="section-heading"><div><span class="eyebrow">Dataset quality profile</span><h2>Stored {{ dataset.stored_rows }} of {{ dataset.total_rows }} source rows</h2></div><a class="button button-secondary" href="{% url 'dataset_catalog' %}">Back to catalog</a></section>
+<section class="cards">
+    <article class="card"><h3>Rows in warehouse</h3><p>{{ dataset.stored_rows }}</p></article>
+    <article class="card"><h3>Fields detected</h3><p>{{ dataset.columns|length }}</p></article>
+    <article class="card"><h3>Exact duplicates removed</h3><p>{{ dataset.duplicate_rows }}</p></article>
+    <article class="card"><h3>Missing cells</h3><p>{{ dataset.missing_values }}</p></article>
+    <article class="card"><h3>Rows loaded to standard dimensions</h3><p>{{ dataset.canonical_loaded_rows }}</p></article>
+    <article class="card"><h3>Rows not mapped to standard dimensions</h3><p>{{ dataset.canonical_rejected_rows }}</p></article>
+    <article class="card"><h3>Department</h3><p>{{ dataset.department|default:"—" }}</p></article>
+    <article class="card"><h3>Opportunity type</h3><p>{{ dataset.get_opportunity_type_display|default:"—" }}</p></article>
+</section>
+{% if dataset.canonical_rejected_rows %}<p class="notice dataset-note">The cleaned source rows are retained. Some rows could not update student, company, or placement KPIs because their fields or relationships did not match the standard model.</p>{% endif %}
+<section class="panel table-panel"><div class="panel-heading"><div><span class="eyebrow">Schema and quality</span><h2>Field profile</h2></div></div><div class="table-wrap"><table>
+    <thead><tr><th>Field</th><th>Inferred type</th><th>Missing</th><th>Distinct values</th><th>Minimum</th><th>Average</th><th>Maximum</th></tr></thead>
+    <tbody>{% for field in field_profile %}<tr><td>{{ field.name }}</td><td>{{ field.type }}</td><td>{{ field.missing }}</td><td>{{ field.distinct }}</td><td>{{ field.minimum|default_if_none:"—" }}</td><td>{{ field.average|default_if_none:"—" }}</td><td>{{ field.maximum|default_if_none:"—" }}</td></tr>
+    {% empty %}<tr><td colspan="7" class="empty-state">No field profile is available.</td></tr>{% endfor %}</tbody>
+</table></div></section>
+<section class="notice dataset-note">Cleaned source rows are retained in the warehouse. Fields that match the standard student, company, or placement schema also contribute to the placement metrics.</section>
+{% endblock %}

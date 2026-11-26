@@ -1,0 +1,19 @@
+{% extends 'tnp/base.html' %}
+
+{% block title %}{{ role|title }} Login | Campus Data Hub{% endblock %}
+{% block page_title %}{{ role|title }} login{% endblock %}
+{% block page_intro %}{% if role == 'student' %}Sign in to view your academic profile and college placement records.{% else %}Sign in to access the staff-level warehouse workspace.{% endif %}{% endblock %}
+
+{% block content %}
+<section class="panel auth-panel">
+    <form method="post" class="auth-form">
+        {% csrf_token %}
+        <input type="hidden" name="next" value="{{ request.GET.next }}">
+        {% if error %}<p class="notice error" role="alert">{{ error }}</p>{% endif %}
+        <label>Username<input name="username" type="text" autocomplete="username" required autofocus></label>
+        <label>Password<input name="password" type="password" autocomplete="current-password" required></label>
+        <button class="button" type="submit">Sign in</button>
+    </form>
+    {% if already_signed_in %}<p class="login-help">Use the Sign out button on your current page, then return here to sign in with a different account.</p>{% elif role == 'student' %}<p class="login-help">First time here? <a href="{% url 'student_register' %}">Register a student account</a>. Your account activates automatically when your email matches your student record.</p>{% else %}<p class="login-help">Need an account? <a href="{% url 'faculty_register' %}">Register a faculty account</a>. Staff-level access is enabled after administrator approval.</p>{% endif %}
+</section>
+{% endblock %}

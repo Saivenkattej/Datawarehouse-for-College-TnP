@@ -1,0 +1,6 @@
+Django>=6.0,<6.2
+pandas>=2.2,<4.0
+openpyxl>=3.1,<4.0
+xlrd>=2.0,<3.0
+# Optional when DB_ENGINE=postgresql:
+psycopg[binary]>=3.2,<4.0

@@ -1,0 +1,33 @@
+{% extends 'tnp/base.html' %}
+
+{% block title %}OLAP Analysis | Campus Data Hub{% endblock %}
+{% block page_title %}Placement OLAP Analysis{% endblock %}
+{% block page_intro %}Compare outcomes across academic departments, employers and placement years.{% endblock %}
+
+{% block content %}
+<section class="section-heading"><div><span class="eyebrow">Warehouse measures</span><h2>Placement summary</h2></div><a class="button button-secondary" href="{% url 'analytics' %}">Open visual analytics</a></section>
+{% include 'tnp/_passed_out_year_filter.html' %}
+<section class="cards">
+    <article class="card"><h3>Student records</h3><p>{{ summary.total_students }}</p></article>
+    <article class="card"><h3>Placed graduates</h3><p>{{ summary.placed_students }}</p></article>
+    <article class="card"><h3>Placement rate</h3><p>{{ summary.placement_rate }}%</p></article>
+    <article class="card"><h3>Average package</h3><p>{{ summary.average_package|floatformat:2 }} <small>LPA</small></p></article>
+    <article class="card"><h3>Highest package</h3><p>{{ summary.highest_package|floatformat:2 }} <small>LPA</small></p></article>
+    <article class="card"><h3>Students not yet placed</h3><p>{{ summary.unplaced_students }}</p></article>
+</section>
+
+<section class="panel table-panel"><div class="panel-heading"><div><span class="eyebrow">Academic dimension</span><h2>Department analysis</h2></div></div><div class="table-wrap"><table>
+    <thead><tr><th>Department</th><th>Students</th><th>Placed</th><th>Placement rate</th><th>Average CGPA</th><th>Average package</th></tr></thead>
+    <tbody>{% for item in departments %}<tr><td><a class="table-link" href="{% url 'student_directory' %}?department={{ item.department|urlencode }}{% if selected_passed_out_year %}&amp;passed_out_year={{ selected_passed_out_year }}{% endif %}{% if selected_opportunity_type %}&amp;opportunity_type={{ selected_opportunity_type }}{% endif %}">{{ item.department|default:"Not specified" }}</a></td><td>{{ item.total_students }}</td><td>{{ item.placed_students }}</td><td>{{ item.placement_rate }}%</td><td>{{ item.average_cgpa|floatformat:2 }}</td><td>{{ item.average_package|floatformat:2 }} LPA</td></tr>{% empty %}<tr><td colspan="6" class="empty-state">No department data available.</td></tr>{% endfor %}</tbody>
+</table></div></section>
+
+<section class="panel table-panel"><div class="panel-heading"><div><span class="eyebrow">Employer dimension</span><h2>Company analysis</h2></div></div><div class="table-wrap"><table>
+    <thead><tr><th>Company</th><th>Industry</th><th>Students hired</th><th>Average package</th><th>Highest package</th></tr></thead>
+    <tbody>{% for item in companies %}<tr><td><a class="table-link" href="{% url 'student_directory' %}?company={{ item.company|urlencode }}{% if selected_passed_out_year %}&amp;passed_out_year={{ selected_passed_out_year }}{% endif %}{% if selected_opportunity_type %}&amp;opportunity_type={{ selected_opportunity_type }}{% endif %}">{{ item.company }}</a></td><td>{{ item.industry|default:"—" }}</td><td>{{ item.students_hired }}</td><td>{{ item.average_package|floatformat:2 }} LPA</td><td>{{ item.highest_package|floatformat:2 }} LPA</td></tr>{% empty %}<tr><td colspan="5" class="empty-state">No company data available.</td></tr>{% endfor %}</tbody>
+</table></div></section>
+
+<section class="panel table-panel"><div class="panel-heading"><div><span class="eyebrow">Time dimension</span><h2>Year-wise placement analysis</h2></div></div><div class="table-wrap"><table>
+    <thead><tr><th>Placement year</th><th>Placement records</th><th>Average package</th><th>Highest package</th></tr></thead>
+    <tbody>{% for item in years %}<tr><td>{{ item.year }}</td><td>{{ item.total_placements }}</td><td>{{ item.average_package|floatformat:2 }} LPA</td><td>{{ item.highest_package|floatformat:2 }} LPA</td></tr>{% empty %}<tr><td colspan="4" class="empty-state">No yearly placement data available.</td></tr>{% endfor %}</tbody>
+</table></div></section>
+{% endblock %}

@@ -1,0 +1,28 @@
+<form method="get" class="filter-bar" aria-label="Filter placement analytics">
+    {% if directory_title %}
+    <input type="hidden" name="department" value="{{ department }}">
+    <input type="hidden" name="company" value="{{ company_name }}">
+    <div class="directory-search">
+        <label for="directory-name-search">Student name or roll number</label>
+        <input id="directory-name-search" type="search" name="search" value="{{ search_name }}" maxlength="100" placeholder="Search this list">
+    </div>
+    {% endif %}
+    <div>
+        <label for="passed-out-year">Passed-out year</label>
+        <select id="passed-out-year" name="passed_out_year">
+            <option value="">All years</option>
+            {% for year in passed_out_years %}
+            <option value="{{ year }}" {% if selected_passed_out_year == year %}selected{% endif %}>{{ year }}</option>
+            {% endfor %}
+        </select>
+    </div>
+    {% if opportunity_types %}<div>
+        <label for="opportunity-filter">Opportunity</label>
+        <select id="opportunity-filter" name="opportunity_type">
+            <option value="">Jobs and internships</option>
+            {% for value, label in opportunity_types %}<option value="{{ value }}" {% if selected_opportunity_type == value %}selected{% endif %}>{{ label }}s</option>{% endfor %}
+        </select>
+    </div>{% endif %}
+    <button type="submit">Apply filters</button>
+    {% if directory_title %}<span class="filter-caption">Search by student name or roll number, then narrow by year and opportunity.</span>{% else %}<span class="filter-caption">Filter placement measures by cohort year and opportunity type.</span>{% endif %}
+</form>

@@ -1,0 +1,53 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#102a43">
+    <title>{% block title %}Campus Data Hub{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'tnp/theme.css' %}">
+    {% block head_extras %}{% endblock %}
+</head>
+<body>
+<main class="container">
+    <header class="page-header">
+        <div class="brand-lockup">
+            <a class="brand-mark" href="{% url 'home' %}" aria-label="Campus Data Hub home">CD</a>
+            {% if user.is_authenticated %}<a class="profile-icon-link" href="{% url 'account_profile' %}" aria-label="Open your profile" title="My profile"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8" r="3.5"></circle><path d="M4.8 20c.7-3.7 3.2-5.6 7.2-5.6s6.5 1.9 7.2 5.6"></path></svg></a>{% endif %}
+            <div>
+                <span class="eyebrow">Campus Data Hub · College Data Warehouse</span>
+                <h1>{% block page_title %}College Data Warehouse{% endblock %}</h1>
+                <p class="page-subtitle">{% block page_intro %}Training, placement and employer insights in one place.{% endblock %}</p>
+            </div>
+        </div>
+        <nav class="site-nav" aria-label="Main navigation">
+            {% if user.is_authenticated %}
+                {% if user.is_staff or user.is_superuser or user.campus_profile.role == 'faculty' %}
+                    <a href="{% url 'dashboard' %}">Overview</a><a href="{% url 'analytics' %}">Analytics</a><a href="{% url 'olap_dashboard' %}">OLAP</a><a href="{% url 'dataset_catalog' %}">Data catalog</a><a href="{% url 'universal_upload' %}">Data ingestion</a><a href="{% url 'etl_history' %}">Pipeline history</a><a href="{% url 'ask_data' %}">Ask data</a>
+                {% else %}
+                    {% if user.campus_profile.role == 'student' %}<a href="{% url 'student_dashboard' %}">My placements</a>{% endif %}
+                    {% if user.campus_profile.role == 'faculty' %}<a href="{% url 'faculty_dashboard' %}">Department workspace</a>{% endif %}
+                {% endif %}
+                <form class="nav-logout" method="post" action="{% url 'logout' %}">{% csrf_token %}<button type="submit">Sign out</button></form>
+            {% else %}
+                <a href="{% url 'student_login' %}">Student login</a><a href="{% url 'faculty_login' %}">Faculty login</a>
+            {% endif %}
+        </nav>
+    </header>
+
+    {% if messages %}
+        <div class="message-stack" aria-live="polite">
+            {% for message in messages %}
+                <div class="notice {{ message.tags }}">{{ message }}</div>
+            {% endfor %}
+        </div>
+    {% endif %}
+
+    {% block content %}{% endblock %}
+
+    <footer class="site-footer"><span>Campus Data Hub</span><span>College Training &amp; Placement Warehouse</span></footer>
+</main>
+{% block scripts %}{% endblock %}
+</body>
+</html>

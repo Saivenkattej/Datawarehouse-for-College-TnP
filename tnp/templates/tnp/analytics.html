@@ -1,0 +1,78 @@
+{% extends 'tnp/base.html' %}
+{% load static %}
+
+{% block title %}Placement Analytics | Campus Data Hub{% endblock %}
+{% block page_title %}Placement Analytics{% endblock %}
+{% block page_intro %}Explore student outcomes, hiring patterns and package distribution.{% endblock %}
+{% block head_extras %}<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>{% endblock %}
+
+{% block content %}
+<section class="section-heading"><div><span class="eyebrow">Performance indicators</span><h2>College placement summary</h2></div><div><a class="button button-secondary" href="{% url 'placement_export' %}?{% if selected_passed_out_year %}passed_out_year={{ selected_passed_out_year }}{% endif %}{% if selected_opportunity_type %}{% if selected_passed_out_year %}&amp;{% endif %}opportunity_type={{ selected_opportunity_type }}{% endif %}">Export filtered placements</a> <a class="button button-secondary" href="{% url 'olap_dashboard' %}">Explore OLAP analysis</a></div></section>
+{% include 'tnp/_passed_out_year_filter.html' %}
+<section class="cards analytics-cards" aria-label="Placement KPIs">
+    <article class="card"><h3>Student records</h3><p>{{ total_students }}</p></article>
+    <article class="card"><h3>Placed graduates</h3><p>{{ placed_students }}</p></article>
+    <article class="card"><h3>Placement rate</h3><p>{{ placement_rate }}%</p></article>
+    <article class="card"><h3>Average package</h3><p>{{ average_package|floatformat:2 }} <small>LPA</small></p></article>
+    <article class="card"><h3>Highest package</h3><p>{{ highest_package|floatformat:2 }} <small>LPA</small></p></article>
+    <article class="card"><h3>Students not yet placed</h3><p>{{ unplaced_students }}</p></article>
+    <article class="card"><h3>Placement records</h3><p>{{ total_placements }}</p></article>
+    <article class="card"><h3>Ingestion runs</h3><p>{{ etl_stats.total_jobs|default:0 }}</p></article>
+    <article class="card"><h3>Source datasets</h3><p>{{ warehouse_dataset_count }}</p></article>
+    <article class="card"><h3>Cleaned source rows</h3><p>{{ warehouse_record_count }}</p></article>
+</section>
+
+<section class="section-heading section-heading-spaced"><div><span class="eyebrow">Visual analysis</span><h2>Explore the placement dimensions</h2></div></section>
+<section class="charts">
+    <article class="panel chart-panel"><h3>Students by department</h3><div class="chart-container"><canvas id="departmentChart" aria-label="Students by department"></canvas></div></article>
+    <article class="panel chart-panel"><h3>Placement rate by department</h3><div class="chart-container"><canvas id="placementChart" aria-label="Placement rate by department"></canvas></div></article>
+    <article class="panel chart-panel"><h3>Students hired by company</h3><div class="chart-container"><canvas id="companyChart" aria-label="Students hired by company"></canvas></div></article>
+    <article class="panel chart-panel"><h3>Placement package distribution</h3><div class="chart-container"><canvas id="packageChart" aria-label="Package distribution"></canvas></div></article>
+</section>
+<p id="chartFallback" class="notice chart-fallback" hidden>Charts are unavailable right now. The placement summary and tables remain available below.</p>
+
+<section class="panel table-panel"><div class="panel-heading"><div><span class="eyebrow">Academic dimension</span><h2>Department analytics</h2></div></div><div class="table-wrap"><table>
+    <thead><tr><th>Department</th><th>Students</th><th>Placed</th><th>Placement rate</th></tr></thead>
+    <tbody>{% for item in department_stats %}<tr><td><a class="table-link" href="{% url 'student_directory' %}?department={{ item.department|urlencode }}{% if selected_passed_out_year %}&amp;passed_out_year={{ selected_passed_out_year }}{% endif %}{% if selected_opportunity_type %}&amp;opportunity_type={{ selected_opportunity_type }}{% endif %}">{{ item.department|default:"Not specified" }}</a></td><td>{{ item.total_students }}</td><td>{{ item.placed_students }}</td><td>{{ item.placement_rate }}%</td></tr>{% empty %}<tr><td colspan="4" class="empty-state">No department data available.</td></tr>{% endfor %}</tbody>
+</table></div></section>
+
+<section class="panel table-panel"><div class="panel-heading"><div><span class="eyebrow">Employer dimension</span><h2>Company analytics</h2></div></div><div class="table-wrap"><table>
+    <thead><tr><th>Company</th><th>Industry</th><th>Students hired</th><th>Average package</th></tr></thead>
+    <tbody>{% for company in company_stats %}<tr><td><a class="table-link" href="{% url 'student_directory' %}?company={{ company.company|urlencode }}{% if selected_passed_out_year %}&amp;passed_out_year={{ selected_passed_out_year }}{% endif %}{% if selected_opportunity_type %}&amp;opportunity_type={{ selected_opportunity_type }}{% endif %}">{{ company.company }}</a></td><td>{{ company.industry|default:"—" }}</td><td>{{ company.students_hired }}</td><td>{{ company.average_package|floatformat:2 }} LPA</td></tr>{% empty %}<tr><td colspan="4" class="empty-state">No company data available.</td></tr>{% endfor %}</tbody>
+</table></div></section>
+<section class="panel table-panel"><div class="panel-heading"><div><span class="eyebrow">Graduation cohort dimension</span><h2>Outcomes by passed-out year</h2></div></div><div class="table-wrap"><table>
+    <thead><tr><th>Passed-out year</th><th>Students</th><th>Placed</th><th>Placement rate</th><th>Average package</th></tr></thead>
+    <tbody>{% for item in passed_out_year_stats %}<tr><td>{{ item.passed_out_year }}</td><td>{{ item.total_students }}</td><td>{{ item.placed_students }}</td><td>{{ item.placement_rate }}%</td><td>{{ item.average_package|floatformat:2 }} LPA</td></tr>{% empty %}<tr><td colspan="5" class="empty-state">No passed-out-year data available.</td></tr>{% endfor %}</tbody>
+</table></div></section>
+<section class="panel table-panel"><div class="panel-heading"><div><span class="eyebrow">Universal data layer</span><h2>Imported data assets</h2></div><a class="text-link" href="{% url 'dataset_catalog' %}">Open catalog →</a></div><div class="table-wrap"><table>
+    <thead><tr><th>Source file</th><th>Domain</th><th>Rows stored</th><th>Fields</th><th>Missing values</th><th>Import date</th></tr></thead>
+    <tbody>{% for dataset in warehouse_datasets %}<tr><td><a href="{% url 'dataset_detail' dataset.pk %}">{{ dataset.filename }}</a></td><td>{{ dataset.data_domain|title }}</td><td>{{ dataset.stored_rows }}</td><td>{{ dataset.columns|length }}</td><td>{{ dataset.missing_values }}</td><td>{{ dataset.created_at|date:"d M Y" }}</td></tr>{% empty %}<tr><td colspan="6" class="empty-state">No datasets have been imported yet.</td></tr>{% endfor %}</tbody>
+</table></div></section>
+{% endblock %}
+
+{% block scripts %}
+{{ department_stats|json_script:"department-data" }}
+{{ company_stats|json_script:"company-data" }}
+{{ package_distribution|json_script:"package-data" }}
+<script>
+(() => {
+    if (typeof Chart === "undefined") {
+        document.getElementById("chartFallback").hidden = false;
+        return;
+    }
+    const departments = JSON.parse(document.getElementById("department-data").textContent);
+    const companies = JSON.parse(document.getElementById("company-data").textContent);
+    const packages = JSON.parse(document.getElementById("package-data").textContent);
+    const blue = {backgroundColor: "rgba(23, 105, 170, .78)", borderColor: "#1769aa", borderWidth: 1, borderRadius: 6};
+    const orange = {backgroundColor: "rgba(242, 140, 40, .78)", borderColor: "#f28c28", borderWidth: 1, borderRadius: 6};
+    const common = {responsive: true, maintainAspectRatio: false, plugins: {legend: {labels: {usePointStyle: true, boxWidth: 8}}}};
+    const draw = (id, labels, label, values, color, options = {}) => new Chart(document.getElementById(id), {
+        type: "bar", data: {labels, datasets: [{label, data: values, ...color}]}, options: {...common, ...options}
+    });
+    draw("departmentChart", departments.map(item => item.department || "Not specified"), "Students", departments.map(item => item.total_students), blue);
+    draw("placementChart", departments.map(item => item.department || "Not specified"), "Placement rate (%)", departments.map(item => item.placement_rate), orange, {scales: {y: {beginAtZero: true, max: 100}}});
+    draw("companyChart", companies.map(item => item.company), "Students hired", companies.map(item => item.students_hired), blue, {indexAxis: "y"});
+    draw("packageChart", packages.map(item => Number(item.package_lpa).toFixed(2)), "Placement records", packages.map(item => item.total), orange, {scales: {x: {title: {display: true, text: "Package (LPA)"}}}});
+})();
+</script>
+{% endblock %}

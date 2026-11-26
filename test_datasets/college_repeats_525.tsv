@@ -1,0 +1,526 @@
+﻿roll_no	name	department	passed_out_year	cgpa	gender	city	skills	training_completed	internship_completed	placement_status	company	package_rupees
+DUPTEST-0001	Ananya Nair 0001	EEE	2022	9.28	Male	Mumbai	Java;Spring;REST APIs	Yes	No	Placed	Clearwater Cyber	1200000
+DUPTEST-0002	Neha Menon 0002	ME	2023	8.58	Male	Coimbatore	Excel;SQL;Tableau	No	Yes	Placed	Summit Software	1250000
+DUPTEST-0003	Sanjay Mishra 0003	ME	2024	9.81	Female	Kochi	AWS;Docker;Kubernetes	No	Yes	Placed	Cobalt Commerce	1640000
+DUPTEST-0004	Pooja Khan 0004	IT	2025	7.14	Male	Vijayawada	C++;Embedded Systems;MATLAB	No	No	Placed	Evergreen Data	1790000
+DUPTEST-0005	Sanjay Joshi 0005	AIML	2022	7.35	Female	Chennai	Python;Machine Learning;Pandas	Yes	Yes	Not Placed		0
+DUPTEST-0006	Kavya Ghosh 0006	ME	2023	9.01	Male	Kolkata	AWS;Docker;Kubernetes	Yes	No	Placed	Evergreen Data	1660000
+DUPTEST-0007	Aarav Bose 0007	ME	2024	6.27	Non-binary	Chennai	AWS;Docker;Kubernetes	Yes	Yes	Placed	Pioneer Networks	1000000
+DUPTEST-0008	Zoya Patel 0008	IT	2025	8.9	Non-binary	Kolkata	JavaScript;React;Node.js	No	No	Placed	Keystone Mobility	500000
+DUPTEST-0009	Rahul Rao 0009	CE	2022	6.04	Non-binary	Vijayawada	Java;Spring;REST APIs	No	Yes	Placed	Northstar Digital	1580000
+DUPTEST-0010	Aditi Patel 0010	IT	2023	9.88	Non-binary	Chennai	C#;.NET;Azure	No	No	Not Placed		0
+DUPTEST-0011	Sanjay Reddy 0011	ME	2024	6.33	Male	Mumbai	Excel;SQL;Tableau	No	No	Placed	BrightPath AI	1220000
+DUPTEST-0012	Meera Verma 0012	AIML	2025	9.54	Male	Mumbai	C#;.NET;Azure	Yes	Yes	Placed	Copperfield Labs	1150000
+DUPTEST-0013	Akash Reddy 0013	AIML	2022	9.06	Male	Kolkata		No	Yes	Placed	Evergreen Data	1070000
+DUPTEST-0014	Varun Iyer 0014	CE	2023	6.63	Non-binary	Vijayawada	AWS;Docker;Kubernetes	No	No	Placed	Summit Software	1620000
+DUPTEST-0015	Nikhil Khan 0015	IT	2024	9.4	Female	Jaipur	Figma;HTML;CSS	No	No	Not Placed		0
+DUPTEST-0016	Akash Singh 0016	CSBS	2025	8.36	Non-binary	Kochi	C++;Embedded Systems;MATLAB	No	No	Placed	HorizonStack	1450000
+DUPTEST-0017	Nikhil Singh 0017	CSBS	2022	6.87	Female	Mysuru	Excel;SQL;Tableau	Yes	Yes	Placed	Cobalt Commerce	1160000
+DUPTEST-0018	Rahul Mishra 0018	AIML	2023	8.88	Non-binary	Mysuru	AWS;Docker;Kubernetes	Yes	Yes	Placed	Redwood Innovations	1640000
+DUPTEST-0019	Vikram Das 0019	ECE	2024	7.87	Male	Mumbai	C++;Embedded Systems;MATLAB	Yes	No	Placed	HorizonStack	340000
+DUPTEST-0020	Ananya Reddy 0020	EEE	2025	9.54	Female	Vijayawada	Python;SQL;Power BI	Yes	No	Not Placed		0
+DUPTEST-0021	Vikram Das 0021	EEE	2022	6.06	Non-binary	Hyderabad	Figma;HTML;CSS	Yes	Yes	Placed	BluePeak Systems	460000
+DUPTEST-0022	Neha Naidu 0022	AIML	2023	6.61	Female	Bengaluru	AWS;Docker;Kubernetes	No	No	Placed	Maplewave Technologies	1270000
+DUPTEST-0023	Akash Menon 0023	AIML	2024	9.38	Male	Kolkata	Python;Machine Learning;Pandas	No	No	Placed	Vertex Manufacturing	1450000
+DUPTEST-0024	Akash Naidu 0024	EEE	2025	8.77	Female	Pune	Java;Spring;REST APIs	Yes	Yes	Placed	Copperfield Labs	320000
+DUPTEST-0025	Vikram Reddy 0025	EEE	2022	8.31	Male	Pune	AWS;Docker;Kubernetes	Yes	Yes	Not Placed		0
+DUPTEST-0026	Nikhil Shetty 0026	CE	2023	8.08	Female	Coimbatore		No	Yes	Placed	Lighthouse Systems	1000000
+DUPTEST-0027	Ananya Nair 0027	CSBS	2024	8.09	Non-binary	Coimbatore	C++;Embedded Systems;MATLAB	No	No	Placed	Granite Bay Software	790000
+DUPTEST-0028	Diya Bose 0028	ECE	2025	6.75	Non-binary	Jaipur	Python;Django;PostgreSQL	Yes	No	Placed	Cedarline Analytics	1120000
+DUPTEST-0029	Rahul Mishra 0029	IT	2022	7.12	Female		Python;Machine Learning;Pandas	No	Yes	Placed	Keystone Mobility	320000
+DUPTEST-0030	Aditi Joshi 0030	AIML	2023	9.64	Female	Chennai	C#;.NET;Azure	No	Yes	Not Placed		0
+DUPTEST-0031	Zoya Pillai 0031	EEE	2024	6.8	Non-binary	Delhi	Python;Django;PostgreSQL	No	No	Placed	Granite Bay Software	600000
+DUPTEST-0032	Sanjay Reddy 0032	IT	2025	7.93	Male	Bengaluru	Java;Spring;REST APIs	No	No	Placed	BrightPath AI	1410000
+DUPTEST-0033	Nikhil Kumar 0033	CSE	2022	9.0	Female	Hyderabad	AWS;Docker;Kubernetes	No	Yes	Placed	Pioneer Networks	1780000
+DUPTEST-0034	Kavya Sharma 0034	AIML	2023	7.58	Non-binary	Coimbatore	Python;Django;PostgreSQL	No	Yes	Placed	Redwood Innovations	1030000
+DUPTEST-0035	Neha Naidu 0035	IT	2024	8.25	Male	Coimbatore	Python;Machine Learning;Pandas	Yes	Yes	Not Placed		0
+DUPTEST-0036	Vikram Gupta 0036	CSBS	2025	6.51	Female	Mysuru	Excel;SQL;Tableau	Yes	Yes	Placed	Summit Software	990000
+DUPTEST-0037	Akash Kumar 0037	AIML	2022	6.91	Male	Hyderabad	Java;Spring;REST APIs	No	No	Placed	Cedarline Analytics	1180000
+DUPTEST-0038	Kavya Naidu 0038	AIML	2023	6.73	Non-binary	Bengaluru	Figma;HTML;CSS	No	No	Placed	Lighthouse Systems	1120000
+DUPTEST-0039	Riya Naidu 0039	CE	2024	9.81	Female	Mysuru		No	Yes	Placed	OrbitWorks	1510000
+DUPTEST-0040	Rahul Khan 0040	CSBS	2025	6.3	Non-binary	Kolkata	Python;SQL;Power BI	No	Yes	Not Placed		0
+DUPTEST-0041	Neha Das 0041	IT	2022	6.8	Non-binary	Kochi	Python;SQL;Power BI	No	Yes	Placed	Silveroak Consulting	1600000
+DUPTEST-0042	Nikhil Nair 0042	EEE	2023	9.73	Male	Pune	C#;.NET;Azure	No	Yes	Placed	Sunrise Fintech	830000
+DUPTEST-0043	Aarav Ghosh 0043	ME	2024	7.64	Non-binary	Hyderabad	Excel;SQL;Tableau	No	No	Placed	Westwind Robotics	870000
+DUPTEST-0044	Varun Shetty 0044	CSE	2025	8.13	Female	Hyderabad	Python;Machine Learning;Pandas	No	No	Placed	Redwood Innovations	1380000
+DUPTEST-0045	Pooja Reddy 0045	ECE	2022	7.38	Male	Mysuru	Python;SQL;Power BI	Yes	Yes	Not Placed		0
+DUPTEST-0046	Kavya Joshi 0046	CE	2023	6.37	Non-binary	Jaipur	C#;.NET;Azure	Yes	No	Placed	BrightPath AI	510000
+DUPTEST-0047	Sneha Menon 0047	IT	2024	7.64	Female	Kochi	Excel;SQL;Tableau	No	Yes	Placed	Redwood Innovations	410000
+DUPTEST-0048	Aditi Menon 0048	CE	2025	6.57	Male	Coimbatore	C#;.NET;Azure	Yes	Yes	Placed	Oakwell HealthTech	1110000
+DUPTEST-0049	Rahul Naidu 0049	ECE	2022	7.33	Male	Pune	C#;.NET;Azure	No	Yes	Placed	Keystone Mobility	960000
+DUPTEST-0050	Ishaan Mishra 0050	EEE	2023	9.88	Non-binary	Vijayawada	C#;.NET;Azure	Yes	Yes	Not Placed		0
+DUPTEST-0051	Kiran Das 0051	EEE	2024	9.61	Male	Bengaluru	Excel;SQL;Tableau	No	No	Placed	Keystone Mobility	1730000
+DUPTEST-0052	Diya Ghosh 0052	IT	2025	7.05	Non-binary	Vijayawada		No	No	Placed	Vertex Manufacturing	520000
+DUPTEST-0053	Kiran Naidu 0053	IT	2022	9.86	Non-binary	Mumbai	C++;Embedded Systems;MATLAB	Yes	Yes	Placed	Clearwater Cyber	1240000
+DUPTEST-0054	Neha Khan 0054	IT	2023	8.12	Female	Delhi	AWS;Docker;Kubernetes	No	Yes	Placed	Redwood Innovations	1050000
+DUPTEST-0055	Vikram Ghosh 0055	EEE	2024	6.15	Female	Bengaluru	Java;Spring;REST APIs	No	No	Not Placed		0
+DUPTEST-0056	Aarav Bose 0056	ME	2025	7.59	Non-binary	Kochi	Python;Django;PostgreSQL	Yes	Yes	Placed	Meridian Cloud	610000
+DUPTEST-0057	Sanjay Shetty 0057	AIML	2022	6.89	Non-binary	Bengaluru	Java;Spring;REST APIs	No	Yes	Placed	Northstar Digital	730000
+DUPTEST-0058	Nikhil Naidu 0058	CSBS	2023	6.8	Male		C#;.NET;Azure	Yes	No	Placed	Northstar Digital	650000
+DUPTEST-0059	Rahul Ghosh 0059	EEE	2024	6.59	Non-binary	Coimbatore	Figma;HTML;CSS	Yes	No	Placed	Silveroak Consulting	500000
+DUPTEST-0060	Neha Das 0060	CE	2025	9.93	Female	Kochi	Excel;SQL;Tableau	Yes	No	Not Placed		0
+DUPTEST-0061	Kiran Naidu 0061	ECE	2022	8.09	Male	Mysuru	C++;Embedded Systems;MATLAB	Yes	No	Placed	Silveroak Consulting	670000
+DUPTEST-0062	Varun Khan 0062	CSE	2023	8.87	Non-binary	Kolkata	Excel;SQL;Tableau	No	Yes	Placed	Pioneer Networks	1080000
+DUPTEST-0063	Aditi Joshi 0063	CE	2024	7.0	Non-binary	Vijayawada	Figma;HTML;CSS	Yes	No	Placed	Pioneer Networks	400000
+DUPTEST-0064	Ananya Khan 0064	CSBS	2025	6.62	Female	Kolkata	AWS;Docker;Kubernetes	No	Yes	Placed	Maplewave Technologies	950000
+DUPTEST-0065	Diya Naidu 0065	EEE	2022	9.05	Female	Pune		Yes	Yes	Not Placed		0
+DUPTEST-0066	Vikram Rao 0066	ECE	2023	7.21	Male	Chennai	Java;Spring;REST APIs	No	No	Placed	Skybridge Solutions	1360000
+DUPTEST-0067	Vikram Rao 0067	IT	2024	9.24	Female	Chennai	Excel;SQL;Tableau	No	Yes	Placed	HorizonStack	1520000
+DUPTEST-0068	Riya Menon 0068	ECE	2025	8.26	Male	Chennai	AWS;Docker;Kubernetes	Yes	Yes	Placed	Cobalt Commerce	920000
+DUPTEST-0069	Rahul Ghosh 0069	CE	2022	8.92	Female	Pune	Java;Spring;REST APIs	No	Yes	Placed	Meridian Cloud	650000
+DUPTEST-0070	Diya Iyer 0070	CSE	2023	7.97	Female	Jaipur	Python;SQL;Power BI	Yes	Yes	Not Placed		0
+DUPTEST-0071	Zoya Rao 0071	ME	2024	9.94	Non-binary	Jaipur	Excel;SQL;Tableau	No	Yes	Placed	Oakwell HealthTech	1190000
+DUPTEST-0072	Kavya Bose 0072	ECE	2025	6.13	Male	Mysuru	Python;SQL;Power BI	Yes	Yes	Placed	Meridian Cloud	1630000
+DUPTEST-0073	Aarav Ghosh 0073	CSE	2022	9.83	Female	Chennai	Java;Spring;REST APIs	Yes	Yes	Placed	Skybridge Solutions	1090000
+DUPTEST-0074	Sanjay Singh 0074	CSE	2023	7.1	Male	Coimbatore	Python;SQL;Power BI	No	Yes	Placed	Lighthouse Systems	550000
+DUPTEST-0075	Ishaan Joshi 0075	CSBS	2024	8.78	Male	Mysuru	Java;Spring;REST APIs	Yes	No	Not Placed		0
+DUPTEST-0076	Aditi Nair 0076	ME	2025	8.27	Non-binary	Mumbai	C++;Embedded Systems;MATLAB	No	Yes	Placed	Clearwater Cyber	940000
+DUPTEST-0077	Akash Patel 0077	EEE	2022	7.9	Male	Bengaluru	C++;Embedded Systems;MATLAB	Yes	Yes	Placed	Keystone Mobility	760000
+DUPTEST-0078	Aarav Nair 0078	CSE	2023	7.79	Male	Delhi		Yes	No	Placed	HorizonStack	1020000
+DUPTEST-0079	Rahul Sharma 0079	AIML	2024	9.31	Male	Bengaluru	C#;.NET;Azure	No	Yes	Placed	Clearwater Cyber	1480000
+DUPTEST-0080	Meera Gupta 0080	IT	2025	6.4	Non-binary	Mumbai	Java;Spring;REST APIs	No	Yes	Not Placed		0
+DUPTEST-0081	Neha Khan 0081	ME	2022	7.52	Male	Mumbai	Figma;HTML;CSS	Yes	Yes	Placed	Vertex Manufacturing	1590000
+DUPTEST-0082	Zoya Iyer 0082	AIML	2023	8.09	Non-binary	Mysuru	Python;Machine Learning;Pandas	No	Yes	Placed	OrbitWorks	1420000
+DUPTEST-0083	Aditi Naidu 0083	CE	2024	8.23	Male	Chennai	C++;Embedded Systems;MATLAB	Yes	No	Placed	Northstar Digital	380000
+DUPTEST-0084	Nikhil Ghosh 0084	IT	2025	8.45	Male	Coimbatore	Figma;HTML;CSS	Yes	Yes	Placed	Keystone Mobility	1080000
+DUPTEST-0085	Varun Verma 0085	IT	2022	7.13	Female	Hyderabad	Python;Machine Learning;Pandas	No	Yes	Not Placed		0
+DUPTEST-0086	Kiran Shetty 0086	ECE	2023	8.16	Male	Kochi	JavaScript;React;Node.js	No	No	Placed	Oakwell HealthTech	1500000
+DUPTEST-0087	Aditi Kumar 0087	CSBS	2024	9.14	Female		Python;Machine Learning;Pandas	No	No	Placed	Summit Software	770000
+DUPTEST-0088	Sneha Ghosh 0088	CE	2025	6.69	Female	Delhi	Figma;HTML;CSS	Yes	No	Placed	HorizonStack	1620000
+DUPTEST-0089	Kavya Kumar 0089	ECE	2022	9.25	Female	Pune	C#;.NET;Azure	Yes	Yes	Placed	Sunrise Fintech	1280000
+DUPTEST-0090	Ishaan Bose 0090	CSE	2023	7.05	Female	Pune	Figma;HTML;CSS	Yes	No	Not Placed		0
+DUPTEST-0091	Neha Naidu 0091	IT	2024	8.73	Female	Hyderabad		No	No	Placed	Sunrise Fintech	1740000
+DUPTEST-0092	Ishaan Mishra 0092	ME	2025	6.34	Male	Delhi	Python;SQL;Power BI	No	Yes	Placed	Riverstone Tech	850000
+DUPTEST-0093	Vikram Patel 0093	CSBS	2022	6.1	Non-binary	Hyderabad	Java;Spring;REST APIs	No	Yes	Placed	Skybridge Solutions	640000
+DUPTEST-0094	Vikram Sharma 0094	CE	2023	8.49	Non-binary	Mysuru	AWS;Docker;Kubernetes	Yes	Yes	Placed	Clearwater Cyber	700000
+DUPTEST-0095	Sanjay Reddy 0095	CSE	2024	9.66	Male	Chennai	Python;Django;PostgreSQL	No	Yes	Not Placed		0
+DUPTEST-0096	Nikhil Sharma 0096	EEE	2025	7.62	Non-binary	Coimbatore	AWS;Docker;Kubernetes	No	No	Placed	HorizonStack	640000
+DUPTEST-0097	Neha Gupta 0097	EEE	2022	6.59	Male	Chennai	JavaScript;React;Node.js	No	No	Placed	Pioneer Networks	1650000
+DUPTEST-0098	Kavya Shetty 0098	IT	2023	9.75	Male	Delhi	Python;Machine Learning;Pandas	No	No	Placed	Meridian Cloud	680000
+DUPTEST-0099	Varun Sharma 0099	ME	2024	7.39	Male	Delhi	C++;Embedded Systems;MATLAB	Yes	No	Placed	Maplewave Technologies	1060000
+DUPTEST-0100	Akash Nair 0100	ECE	2025	6.94	Female	Chennai	AWS;Docker;Kubernetes	Yes	Yes	Not Placed		0
+DUPTEST-0101	Akash Joshi 0101	ME	2022	7.02	Male	Hyderabad	AWS;Docker;Kubernetes	Yes	No	Placed	Summit Software	300000
+DUPTEST-0102	Ananya Singh 0102	EEE	2023	6.9	Non-binary	Bengaluru	C#;.NET;Azure	No	Yes	Placed	Meridian Cloud	1170000
+DUPTEST-0103	Riya Ghosh 0103	ME	2024	7.3	Non-binary	Hyderabad	Python;Machine Learning;Pandas	Yes	Yes	Placed	Silveroak Consulting	1550000
+DUPTEST-0104	Sneha Naidu 0104	CE	2025	6.24	Non-binary	Jaipur		Yes	No	Placed	Pioneer Networks	1200000
+DUPTEST-0105	Riya Khan 0105	CE	2022	7.23	Female	Coimbatore	Excel;SQL;Tableau	No	Yes	Not Placed		0
+DUPTEST-0106	Aarav Shetty 0106	ECE	2023	6.73	Male	Chennai	AWS;Docker;Kubernetes	Yes	No	Placed	Westwind Robotics	770000
+DUPTEST-0107	Akash Iyer 0107	ME	2024	6.11	Male	Coimbatore	JavaScript;React;Node.js	Yes	No	Placed	Pioneer Networks	1340000
+DUPTEST-0108	Akash Das 0108	EEE	2025	7.3	Female	Bengaluru	Excel;SQL;Tableau	No	Yes	Placed	Clearwater Cyber	1340000
+DUPTEST-0109	Kavya Singh 0109	ECE	2022	8.31	Non-binary	Kochi	Java;Spring;REST APIs	No	Yes	Placed	Maplewave Technologies	1010000
+DUPTEST-0110	Varun Kumar 0110	AIML	2023	8.11	Non-binary	Delhi	Figma;HTML;CSS	Yes	No	Not Placed		0
+DUPTEST-0111	Arjun Mishra 0111	ME	2024	7.64	Female	Kochi	Python;SQL;Power BI	Yes	Yes	Placed	HorizonStack	1530000
+DUPTEST-0112	Kiran Reddy 0112	CSBS	2025	6.68	Female	Kolkata	AWS;Docker;Kubernetes	No	Yes	Placed	BluePeak Systems	1230000
+DUPTEST-0113	Aditi Das 0113	ECE	2022	7.91	Male	Pune	AWS;Docker;Kubernetes	No	Yes	Placed	Silveroak Consulting	1170000
+DUPTEST-0114	Pooja Verma 0114	ME	2023	7.98	Non-binary	Pune	Python;Django;PostgreSQL	No	No	Placed	Riverstone Tech	1720000
+DUPTEST-0115	Ishaan Mishra 0115	ME	2024	7.18	Male	Hyderabad	Excel;SQL;Tableau	No	Yes	Not Placed		0
+DUPTEST-0116	Pooja Sharma 0116	IT	2025	7.95	Non-binary		Excel;SQL;Tableau	No	No	Placed	Maplewave Technologies	960000
+DUPTEST-0117	Riya Rao 0117	CSBS	2022	6.74	Non-binary	Kolkata		No	Yes	Placed	Vertex Manufacturing	1050000
+DUPTEST-0118	Vikram Patel 0118	ECE	2023	9.21	Male	Vijayawada	Python;Machine Learning;Pandas	No	No	Placed	Oakwell HealthTech	1240000
+DUPTEST-0119	Kavya Iyer 0119	ME	2024	6.27	Non-binary	Kolkata	Python;Machine Learning;Pandas	Yes	Yes	Placed	Westwind Robotics	1200000
+DUPTEST-0120	Rahul Singh 0120	CSBS	2025	9.08	Female	Bengaluru	C++;Embedded Systems;MATLAB	Yes	No	Not Placed		0
+DUPTEST-0121	Akash Sharma 0121	CSBS	2022	9.23	Male	Coimbatore	JavaScript;React;Node.js	Yes	No	Placed	Silveroak Consulting	1250000
+DUPTEST-0122	Zoya Verma 0122	CSBS	2023	8.5	Female	Kochi	C#;.NET;Azure	No	Yes	Placed	Vertex Manufacturing	700000
+DUPTEST-0123	Akash Mishra 0123	CE	2024	6.94	Female	Vijayawada	Excel;SQL;Tableau	Yes	No	Placed	Evergreen Data	1210000
+DUPTEST-0124	Aditi Verma 0124	CSBS	2025	8.71	Non-binary	Kolkata	Python;Machine Learning;Pandas	No	Yes	Placed	Evergreen Data	1490000
+DUPTEST-0125	Ishaan Pillai 0125	CSE	2022	8.93	Female	Pune	Java;Spring;REST APIs	No	Yes	Not Placed		0
+DUPTEST-0126	Riya Reddy 0126	ME	2023	9.54	Male	Kochi	Python;SQL;Power BI	No	Yes	Placed	Silveroak Consulting	1220000
+DUPTEST-0127	Aarav Mishra 0127	CE	2024	9.83	Non-binary	Hyderabad	Python;SQL;Power BI	No	No	Placed	Westwind Robotics	1400000
+DUPTEST-0128	Meera Gupta 0128	ECE	2025	7.8	Male	Bengaluru	Python;Django;PostgreSQL	Yes	Yes	Placed	Summit Software	1460000
+DUPTEST-0129	Aarav Gupta 0129	EEE	2022	8.78	Male	Hyderabad	Python;Machine Learning;Pandas	Yes	Yes	Placed	Northstar Digital	390000
+DUPTEST-0130	Zoya Menon 0130	IT	2023	8.07	Female	Hyderabad		Yes	No	Not Placed		0
+DUPTEST-0131	Neha Menon 0131	ECE	2024	8.57	Non-binary	Bengaluru	Python;Machine Learning;Pandas	Yes	Yes	Placed	Maplewave Technologies	1560000
+DUPTEST-0132	Akash Iyer 0132	AIML	2025	8.4	Non-binary	Delhi	AWS;Docker;Kubernetes	No	No	Placed	Cobalt Commerce	720000
+DUPTEST-0133	Ananya Bose 0133	CE	2022	8.97	Male	Mumbai	Python;SQL;Power BI	No	No	Placed	Riverstone Tech	470000
+DUPTEST-0134	Akash Iyer 0134	ECE	2023	9.04	Female	Kolkata	Python;Machine Learning;Pandas	No	No	Placed	Redwood Innovations	780000
+DUPTEST-0135	Meera Menon 0135	EEE	2024	7.08	Male	Chennai	C#;.NET;Azure	No	Yes	Not Placed		0
+DUPTEST-0136	Akash Iyer 0136	CE	2025	7.77	Male	Vijayawada	Figma;HTML;CSS	Yes	Yes	Placed	Granite Bay Software	1330000
+DUPTEST-0137	Aditi Naidu 0137	IT	2022	8.18	Non-binary	Kolkata	Excel;SQL;Tableau	No	No	Placed	Silveroak Consulting	320000
+DUPTEST-0138	Sneha Menon 0138	CSE	2023	8.47	Female	Coimbatore	AWS;Docker;Kubernetes	Yes	No	Placed	Granite Bay Software	1060000
+DUPTEST-0139	Ananya Patel 0139	IT	2024	9.95	Male	Kochi	Java;Spring;REST APIs	No	Yes	Placed	Keystone Mobility	1230000
+DUPTEST-0140	Neha Das 0140	ECE	2025	6.99	Non-binary	Delhi	Java;Spring;REST APIs	Yes	No	Not Placed		0
+DUPTEST-0141	Varun Pillai 0141	CSBS	2022	9.19	Female	Coimbatore	AWS;Docker;Kubernetes	No	No	Placed	BrightPath AI	1260000
+DUPTEST-0142	Riya Patel 0142	AIML	2023	7.37	Female	Vijayawada	Python;Django;PostgreSQL	Yes	No	Placed	Meridian Cloud	1130000
+DUPTEST-0143	Meera Gupta 0143	EEE	2024	9.04	Male	Delhi		Yes	No	Placed	Northstar Digital	810000
+DUPTEST-0144	Varun Mishra 0144	ECE	2025	8.94	Female	Chennai	C++;Embedded Systems;MATLAB	No	No	Placed	Evergreen Data	940000
+DUPTEST-0145	Vikram Nair 0145	ECE	2022	8.62	Female		C++;Embedded Systems;MATLAB	No	No	Not Placed		0
+DUPTEST-0146	Akash Naidu 0146	ECE	2023	9.04	Female	Kolkata	C#;.NET;Azure	Yes	Yes	Placed	Lighthouse Systems	1620000
+DUPTEST-0147	Ishaan Nair 0147	IT	2024	6.6	Female	Pune	JavaScript;React;Node.js	Yes	No	Placed	Evergreen Data	700000
+DUPTEST-0148	Sneha Naidu 0148	CE	2025	9.81	Female	Kolkata	Java;Spring;REST APIs	Yes	Yes	Placed	Summit Software	1460000
+DUPTEST-0149	Akash Das 0149	IT	2022	7.49	Female	Pune	Python;SQL;Power BI	No	No	Placed	Vertex Manufacturing	540000
+DUPTEST-0150	Varun Kumar 0150	IT	2023	7.27	Male	Mumbai	Excel;SQL;Tableau	Yes	No	Not Placed		0
+DUPTEST-0151	Nikhil Rao 0151	IT	2024	8.33	Male	Kolkata	Python;Django;PostgreSQL	Yes	Yes	Placed	Keystone Mobility	1590000
+DUPTEST-0152	Rahul Ghosh 0152	AIML	2025	7.09	Male	Chennai	Excel;SQL;Tableau	Yes	No	Placed	Granite Bay Software	1610000
+DUPTEST-0153	Akash Verma 0153	AIML	2022	9.63	Male	Jaipur	JavaScript;React;Node.js	Yes	Yes	Placed	Copperfield Labs	1180000
+DUPTEST-0154	Arjun Nair 0154	EEE	2023	6.8	Female	Vijayawada	Java;Spring;REST APIs	No	Yes	Placed	Evergreen Data	630000
+DUPTEST-0155	Vikram Kumar 0155	CSBS	2024	8.07	Male	Kolkata	Python;Django;PostgreSQL	Yes	Yes	Not Placed		0
+DUPTEST-0156	Riya Naidu 0156	EEE	2025	7.68	Non-binary	Pune		No	No	Placed	Clearwater Cyber	540000
+DUPTEST-0157	Kavya Mishra 0157	CE	2022	9.7	Non-binary	Jaipur	Excel;SQL;Tableau	No	Yes	Placed	Maplewave Technologies	320000
+DUPTEST-0158	Sneha Shetty 0158	IT	2023	8.15	Female	Pune	JavaScript;React;Node.js	No	Yes	Placed	Redwood Innovations	800000
+DUPTEST-0159	Ishaan Verma 0159	EEE	2024	6.74	Female	Delhi	JavaScript;React;Node.js	Yes	Yes	Placed	Vertex Manufacturing	1720000
+DUPTEST-0160	Riya Menon 0160	CSE	2025	8.86	Male	Delhi	C#;.NET;Azure	Yes	No	Not Placed		0
+DUPTEST-0161	Pooja Das 0161	AIML	2022	8.99	Non-binary	Mumbai	AWS;Docker;Kubernetes	Yes	Yes	Placed	Silveroak Consulting	450000
+DUPTEST-0162	Sneha Das 0162	CE	2023	6.43	Non-binary	Mysuru	Figma;HTML;CSS	No	Yes	Placed	Keystone Mobility	1620000
+DUPTEST-0163	Pooja Patel 0163	ECE	2024	9.28	Male	Kochi	C++;Embedded Systems;MATLAB	Yes	Yes	Placed	Westwind Robotics	990000
+DUPTEST-0164	Neha Naidu 0164	EEE	2025	8.36	Male	Bengaluru	JavaScript;React;Node.js	Yes	No	Placed	Lighthouse Systems	1170000
+DUPTEST-0165	Neha Gupta 0165	CE	2022	7.49	Female	Chennai	Excel;SQL;Tableau	No	No	Not Placed		0
+DUPTEST-0166	Rahul Bose 0166	AIML	2023	6.22	Non-binary	Mumbai	Figma;HTML;CSS	Yes	Yes	Placed	Clearwater Cyber	480000
+DUPTEST-0167	Vikram Bose 0167	CSBS	2024	7.86	Female	Mysuru	Python;Django;PostgreSQL	Yes	No	Placed	HorizonStack	680000
+DUPTEST-0168	Aditi Shetty 0168	EEE	2025	6.51	Female	Mumbai	C++;Embedded Systems;MATLAB	Yes	No	Placed	Vertex Manufacturing	1210000
+DUPTEST-0169	Kiran Rao 0169	IT	2022	7.07	Female	Mysuru		No	No	Placed	Cedarline Analytics	1520000
+DUPTEST-0170	Zoya Sharma 0170	CSE	2023	7.18	Female	Chennai	C#;.NET;Azure	Yes	Yes	Not Placed		0
+DUPTEST-0171	Sanjay Joshi 0171	ECE	2024	7.7	Female	Jaipur	Python;SQL;Power BI	No	Yes	Placed	Pioneer Networks	550000
+DUPTEST-0172	Ananya Sharma 0172	AIML	2025	8.05	Male	Kolkata	Figma;HTML;CSS	No	No	Placed	Skybridge Solutions	910000
+DUPTEST-0173	Sneha Mishra 0173	AIML	2022	6.78	Male	Chennai	Excel;SQL;Tableau	Yes	No	Placed	Clearwater Cyber	380000
+DUPTEST-0174	Arjun Sharma 0174	IT	2023	6.0	Female		C++;Embedded Systems;MATLAB	No	Yes	Placed	BrightPath AI	500000
+DUPTEST-0175	Aarav Rao 0175	AIML	2024	9.15	Non-binary	Pune	Python;Django;PostgreSQL	Yes	Yes	Not Placed		0
+DUPTEST-0176	Sanjay Mishra 0176	EEE	2025	6.27	Male	Kolkata	AWS;Docker;Kubernetes	Yes	Yes	Placed	BluePeak Systems	1490000
+DUPTEST-0177	Nikhil Khan 0177	AIML	2022	9.3	Male	Mumbai	Excel;SQL;Tableau	Yes	Yes	Placed	Redwood Innovations	670000
+DUPTEST-0178	Meera Rao 0178	ME	2023	8.23	Male	Delhi	Python;Django;PostgreSQL	No	No	Placed	Oakwell HealthTech	800000
+DUPTEST-0179	Rahul Sharma 0179	IT	2024	9.32	Non-binary	Hyderabad	Python;SQL;Power BI	No	No	Placed	Granite Bay Software	590000
+DUPTEST-0180	Meera Pillai 0180	IT	2025	8.5	Male	Mumbai	JavaScript;React;Node.js	No	Yes	Not Placed		0
+DUPTEST-0181	Sanjay Mishra 0181	AIML	2022	6.91	Female	Bengaluru	C++;Embedded Systems;MATLAB	No	Yes	Placed	Copperfield Labs	1210000
+DUPTEST-0182	Diya Das 0182	CE	2023	8.54	Male	Jaipur		No	Yes	Placed	Evergreen Data	1360000
+DUPTEST-0183	Varun Reddy 0183	AIML	2024	6.09	Non-binary	Pune	Python;Machine Learning;Pandas	No	Yes	Placed	Sunrise Fintech	490000
+DUPTEST-0184	Rahul Joshi 0184	ECE	2025	9.7	Non-binary	Mumbai	Python;Django;PostgreSQL	Yes	Yes	Placed	Silveroak Consulting	520000
+DUPTEST-0185	Vikram Rao 0185	ME	2022	6.13	Female	Mumbai	Python;Django;PostgreSQL	No	No	Not Placed		0
+DUPTEST-0186	Nikhil Singh 0186	CSBS	2023	7.21	Non-binary	Kolkata	Excel;SQL;Tableau	No	No	Placed	Keystone Mobility	1280000
+DUPTEST-0187	Sneha Reddy 0187	CSBS	2024	8.27	Female	Vijayawada	Python;Django;PostgreSQL	No	Yes	Placed	Cobalt Commerce	1370000
+DUPTEST-0188	Pooja Patel 0188	ME	2025	9.84	Female	Vijayawada	Java;Spring;REST APIs	Yes	Yes	Placed	Cedarline Analytics	1070000
+DUPTEST-0189	Zoya Sharma 0189	ECE	2022	7.08	Female	Hyderabad	Python;Machine Learning;Pandas	No	Yes	Placed	Evergreen Data	300000
+DUPTEST-0190	Arjun Das 0190	ME	2023	7.21	Male	Mumbai	C++;Embedded Systems;MATLAB	No	No	Not Placed		0
+DUPTEST-0191	Arjun Gupta 0191	ECE	2024	7.18	Male	Mumbai	Python;SQL;Power BI	Yes	Yes	Placed	Sunrise Fintech	620000
+DUPTEST-0192	Kavya Verma 0192	CSBS	2025	9.46	Female	Jaipur	C++;Embedded Systems;MATLAB	No	Yes	Placed	Sunrise Fintech	1510000
+DUPTEST-0193	Arjun Reddy 0193	IT	2022	9.66	Male	Kochi	C#;.NET;Azure	Yes	No	Placed	Evergreen Data	360000
+DUPTEST-0194	Ananya Menon 0194	CSE	2023	8.41	Male	Delhi	Python;Machine Learning;Pandas	No	No	Placed	Redwood Innovations	540000
+DUPTEST-0195	Varun Shetty 0195	ECE	2024	8.16	Female	Kochi		Yes	Yes	Not Placed		0
+DUPTEST-0196	Varun Kumar 0196	AIML	2025	9.04	Non-binary	Kolkata	AWS;Docker;Kubernetes	No	Yes	Placed	Cobalt Commerce	370000
+DUPTEST-0197	Kavya Sharma 0197	CSE	2022	7.18	Female	Mysuru	JavaScript;React;Node.js	Yes	Yes	Placed	Redwood Innovations	1750000
+DUPTEST-0198	Neha Joshi 0198	CE	2023	8.07	Female	Delhi	C#;.NET;Azure	No	Yes	Placed	Silveroak Consulting	540000
+DUPTEST-0199	Aarav Joshi 0199	ECE	2024	9.0	Non-binary	Mumbai	Python;SQL;Power BI	Yes	Yes	Placed	Granite Bay Software	1090000
+DUPTEST-0200	Riya Bose 0200	IT	2025	6.55	Male	Coimbatore	C++;Embedded Systems;MATLAB	No	Yes	Not Placed		0
+DUPTEST-0201	Pooja Verma 0201	CE	2022	9.46	Male	Coimbatore	Figma;HTML;CSS	Yes	Yes	Placed	Granite Bay Software	510000
+DUPTEST-0202	Vikram Menon 0202	IT	2023	7.6	Male	Chennai	Python;SQL;Power BI	No	No	Placed	HorizonStack	1770000
+DUPTEST-0203	Kiran Shetty 0203	CSE	2024	6.94	Female		Java;Spring;REST APIs	Yes	No	Placed	OrbitWorks	1660000
+DUPTEST-0204	Arjun Naidu 0204	CSE	2025	9.41	Non-binary	Mumbai	Figma;HTML;CSS	Yes	No	Placed	Keystone Mobility	850000
+DUPTEST-0205	Ananya Khan 0205	CSE	2022	6.41	Female	Mumbai	Python;Machine Learning;Pandas	Yes	Yes	Not Placed		0
+DUPTEST-0206	Sanjay Patel 0206	CE	2023	8.04	Male	Bengaluru	C++;Embedded Systems;MATLAB	No	Yes	Placed	Westwind Robotics	550000
+DUPTEST-0207	Ananya Iyer 0207	ECE	2024	8.97	Male	Mumbai	AWS;Docker;Kubernetes	Yes	No	Placed	HorizonStack	970000
+DUPTEST-0208	Riya Verma 0208	IT	2025	9.98	Male	Pune		No	No	Placed	Cobalt Commerce	430000
+DUPTEST-0209	Pooja Gupta 0209	IT	2022	9.21	Female	Jaipur	Python;Machine Learning;Pandas	No	Yes	Placed	Maplewave Technologies	490000
+DUPTEST-0210	Arjun Nair 0210	CSE	2023	7.42	Non-binary	Hyderabad	Java;Spring;REST APIs	Yes	No	Not Placed		0
+DUPTEST-0211	Neha Gupta 0211	CSBS	2024	9.12	Female	Chennai	Excel;SQL;Tableau	No	No	Placed	Pioneer Networks	670000
+DUPTEST-0212	Pooja Menon 0212	ECE	2025	6.42	Female	Chennai	AWS;Docker;Kubernetes	Yes	No	Placed	Westwind Robotics	840000
+DUPTEST-0213	Sneha Nair 0213	CSE	2022	6.43	Non-binary	Coimbatore	Python;Machine Learning;Pandas	No	No	Placed	Westwind Robotics	410000
+DUPTEST-0214	Kavya Shetty 0214	EEE	2023	9.06	Non-binary	Mumbai	Python;Django;PostgreSQL	Yes	No	Placed	Redwood Innovations	1630000
+DUPTEST-0215	Meera Nair 0215	CSE	2024	7.85	Female	Bengaluru	Figma;HTML;CSS	No	No	Not Placed		0
+DUPTEST-0216	Rahul Pillai 0216	ME	2025	7.67	Female	Mumbai	C#;.NET;Azure	No	Yes	Placed	Pioneer Networks	460000
+DUPTEST-0217	Riya Reddy 0217	CSBS	2022	8.63	Female	Kolkata	JavaScript;React;Node.js	Yes	No	Placed	HorizonStack	680000
+DUPTEST-0218	Kiran Mishra 0218	CE	2023	9.25	Non-binary	Bengaluru	Excel;SQL;Tableau	No	Yes	Placed	Skybridge Solutions	1370000
+DUPTEST-0219	Vikram Naidu 0219	ECE	2024	6.26	Non-binary	Delhi	C#;.NET;Azure	No	Yes	Placed	Clearwater Cyber	430000
+DUPTEST-0220	Arjun Gupta 0220	IT	2025	9.02	Non-binary	Mumbai	JavaScript;React;Node.js	No	No	Not Placed		0
+DUPTEST-0221	Akash Singh 0221	EEE	2022	7.37	Male	Jaipur		Yes	No	Placed	Sunrise Fintech	850000
+DUPTEST-0222	Diya Bose 0222	ME	2023	9.1	Female	Jaipur	Python;SQL;Power BI	No	Yes	Placed	Riverstone Tech	530000
+DUPTEST-0223	Pooja Patel 0223	ECE	2024	7.37	Male	Hyderabad	C++;Embedded Systems;MATLAB	No	No	Placed	Cobalt Commerce	1050000
+DUPTEST-0224	Vikram Rao 0224	CSBS	2025	7.92	Male	Mumbai	C++;Embedded Systems;MATLAB	No	Yes	Placed	Oakwell HealthTech	390000
+DUPTEST-0225	Kavya Verma 0225	ECE	2022	6.05	Male	Kolkata	C++;Embedded Systems;MATLAB	Yes	No	Not Placed		0
+DUPTEST-0226	Ananya Pillai 0226	CSBS	2023	8.35	Non-binary	Mysuru	JavaScript;React;Node.js	Yes	No	Placed	Evergreen Data	490000
+DUPTEST-0227	Ananya Mishra 0227	AIML	2024	9.65	Non-binary	Kolkata	Python;Django;PostgreSQL	Yes	No	Placed	Silveroak Consulting	1440000
+DUPTEST-0228	Ishaan Ghosh 0228	ECE	2025	9.01	Non-binary	Mumbai	Excel;SQL;Tableau	No	Yes	Placed	OrbitWorks	1120000
+DUPTEST-0229	Arjun Kumar 0229	ME	2022	7.43	Male	Coimbatore	Figma;HTML;CSS	Yes	Yes	Placed	Evergreen Data	1090000
+DUPTEST-0230	Diya Ghosh 0230	ECE	2023	7.48	Non-binary	Mysuru	Python;Machine Learning;Pandas	Yes	Yes	Not Placed		0
+DUPTEST-0231	Riya Rao 0231	AIML	2024	6.18	Male	Kochi	C#;.NET;Azure	No	No	Placed	Redwood Innovations	1440000
+DUPTEST-0232	Akash Kumar 0232	AIML	2025	8.89	Male		Figma;HTML;CSS	No	No	Placed	Riverstone Tech	1240000
+DUPTEST-0233	Pooja Ghosh 0233	ECE	2022	8.8	Female	Mysuru	Excel;SQL;Tableau	Yes	Yes	Placed	Silveroak Consulting	1200000
+DUPTEST-0234	Arjun Ghosh 0234	IT	2023	7.22	Non-binary	Jaipur		No	No	Placed	Vertex Manufacturing	800000
+DUPTEST-0235	Kavya Kumar 0235	ECE	2024	6.13	Female	Kochi	JavaScript;React;Node.js	Yes	No	Not Placed		0
+DUPTEST-0236	Ishaan Mishra 0236	CSE	2025	8.98	Non-binary	Pune	C#;.NET;Azure	No	Yes	Placed	Lighthouse Systems	960000
+DUPTEST-0237	Zoya Joshi 0237	CSE	2022	7.66	Non-binary	Chennai	Figma;HTML;CSS	Yes	No	Placed	Cobalt Commerce	1530000
+DUPTEST-0238	Nikhil Naidu 0238	CE	2023	7.48	Female	Chennai	C++;Embedded Systems;MATLAB	No	No	Placed	Sunrise Fintech	1060000
+DUPTEST-0239	Sanjay Patel 0239	ECE	2024	8.68	Male	Chennai	Python;SQL;Power BI	No	Yes	Placed	Skybridge Solutions	1610000
+DUPTEST-0240	Kiran Iyer 0240	ECE	2025	9.86	Non-binary	Hyderabad	Figma;HTML;CSS	No	No	Not Placed		0
+DUPTEST-0241	Varun Pillai 0241	AIML	2022	8.61	Male	Pune	AWS;Docker;Kubernetes	No	No	Placed	Vertex Manufacturing	1300000
+DUPTEST-0242	Pooja Bose 0242	AIML	2023	8.72	Female	Kolkata	AWS;Docker;Kubernetes	No	No	Placed	Lighthouse Systems	780000
+DUPTEST-0243	Varun Iyer 0243	ECE	2024	8.82	Female	Delhi	Python;Django;PostgreSQL	Yes	No	Placed	Granite Bay Software	340000
+DUPTEST-0244	Aarav Gupta 0244	ME	2025	9.87	Non-binary	Bengaluru	Figma;HTML;CSS	No	Yes	Placed	Summit Software	960000
+DUPTEST-0245	Rahul Verma 0245	ME	2022	9.5	Female	Coimbatore	C#;.NET;Azure	Yes	Yes	Not Placed		0
+DUPTEST-0246	Ishaan Patel 0246	CE	2023	7.17	Non-binary	Delhi	Figma;HTML;CSS	No	No	Placed	BrightPath AI	610000
+DUPTEST-0247	Nikhil Iyer 0247	CSBS	2024	9.43	Non-binary	Mumbai		Yes	Yes	Placed	OrbitWorks	510000
+DUPTEST-0248	Rahul Rao 0248	IT	2025	7.59	Female	Vijayawada	Python;Django;PostgreSQL	Yes	No	Placed	Oakwell HealthTech	600000
+DUPTEST-0249	Meera Mishra 0249	ME	2022	9.68	Non-binary	Kochi	Java;Spring;REST APIs	No	No	Placed	Pioneer Networks	490000
+DUPTEST-0250	Meera Gupta 0250	ME	2023	8.73	Male	Mumbai	C#;.NET;Azure	Yes	Yes	Not Placed		0
+DUPTEST-0251	Riya Nair 0251	CE	2024	9.17	Male	Mumbai	Excel;SQL;Tableau	Yes	Yes	Placed	Redwood Innovations	910000
+DUPTEST-0252	Ananya Reddy 0252	IT	2025	7.87	Non-binary	Mysuru	Python;SQL;Power BI	No	Yes	Placed	Vertex Manufacturing	1620000
+DUPTEST-0253	Riya Bose 0253	CSE	2022	9.45	Non-binary	Mumbai	Python;SQL;Power BI	Yes	Yes	Placed	Cobalt Commerce	1540000
+DUPTEST-0254	Riya Joshi 0254	CE	2023	9.29	Female	Kochi	Python;Django;PostgreSQL	Yes	Yes	Placed	Evergreen Data	1270000
+DUPTEST-0255	Sneha Iyer 0255	ME	2024	8.41	Non-binary	Vijayawada	Python;SQL;Power BI	No	No	Not Placed		0
+DUPTEST-0256	Diya Gupta 0256	IT	2025	7.64	Non-binary	Coimbatore	C++;Embedded Systems;MATLAB	Yes	No	Placed	Northstar Digital	850000
+DUPTEST-0257	Varun Bose 0257	IT	2022	9.4	Male	Chennai	Python;Django;PostgreSQL	No	No	Placed	Maplewave Technologies	900000
+DUPTEST-0258	Rahul Pillai 0258	ECE	2023	6.38	Female	Kochi	Java;Spring;REST APIs	Yes	No	Placed	Cobalt Commerce	820000
+DUPTEST-0259	Vikram Bose 0259	AIML	2024	9.75	Male	Bengaluru	Java;Spring;REST APIs	No	Yes	Placed	Meridian Cloud	480000
+DUPTEST-0260	Neha Naidu 0260	ME	2025	6.14	Female	Hyderabad		Yes	No	Not Placed		0
+DUPTEST-0261	Sneha Ghosh 0261	ECE	2022	8.75	Female		C#;.NET;Azure	No	No	Placed	Riverstone Tech	1780000
+DUPTEST-0262	Arjun Patel 0262	IT	2023	7.27	Female	Delhi	C++;Embedded Systems;MATLAB	No	No	Placed	Cedarline Analytics	810000
+DUPTEST-0263	Aarav Khan 0263	CSBS	2024	9.54	Male	Vijayawada	Excel;SQL;Tableau	No	Yes	Placed	Clearwater Cyber	1100000
+DUPTEST-0264	Neha Bose 0264	IT	2025	9.94	Male	Chennai	Excel;SQL;Tableau	Yes	No	Placed	BluePeak Systems	380000
+DUPTEST-0265	Riya Joshi 0265	CSE	2022	7.55	Female	Bengaluru	Python;Machine Learning;Pandas	No	No	Not Placed		0
+DUPTEST-0266	Rahul Joshi 0266	IT	2023	6.11	Male	Chennai	AWS;Docker;Kubernetes	Yes	No	Placed	Redwood Innovations	1010000
+DUPTEST-0267	Kavya Menon 0267	CE	2024	8.65	Female	Vijayawada	Excel;SQL;Tableau	Yes	Yes	Placed	Cobalt Commerce	660000
+DUPTEST-0268	Ishaan Reddy 0268	ME	2025	8.69	Non-binary	Delhi	Python;Django;PostgreSQL	No	Yes	Placed	Meridian Cloud	1230000
+DUPTEST-0269	Meera Rao 0269	AIML	2022	8.96	Female	Chennai	JavaScript;React;Node.js	No	No	Placed	Sunrise Fintech	570000
+DUPTEST-0270	Diya Das 0270	IT	2023	9.5	Non-binary	Chennai	C++;Embedded Systems;MATLAB	No	No	Not Placed		0
+DUPTEST-0271	Akash Ghosh 0271	ME	2024	7.85	Female	Jaipur	Excel;SQL;Tableau	Yes	No	Placed	Redwood Innovations	1790000
+DUPTEST-0272	Ishaan Iyer 0272	CE	2025	8.25	Female	Mysuru	Python;Machine Learning;Pandas	Yes	Yes	Placed	Granite Bay Software	1310000
+DUPTEST-0273	Sanjay Mishra 0273	ME	2022	8.67	Male	Kochi		Yes	No	Placed	Maplewave Technologies	1660000
+DUPTEST-0274	Riya Joshi 0274	EEE	2023	8.59	Male	Coimbatore	C++;Embedded Systems;MATLAB	Yes	Yes	Placed	Maplewave Technologies	1650000
+DUPTEST-0275	Nikhil Singh 0275	EEE	2024	9.28	Female	Chennai	C#;.NET;Azure	No	No	Not Placed		0
+DUPTEST-0276	Akash Naidu 0276	CSE	2025	7.41	Female	Jaipur	Python;Machine Learning;Pandas	No	No	Placed	Riverstone Tech	1460000
+DUPTEST-0277	Kavya Das 0277	IT	2022	9.04	Male	Hyderabad	AWS;Docker;Kubernetes	No	No	Placed	OrbitWorks	1590000
+DUPTEST-0278	Ananya Menon 0278	ECE	2023	9.74	Male	Chennai	C++;Embedded Systems;MATLAB	Yes	Yes	Placed	Redwood Innovations	1070000
+DUPTEST-0279	Aarav Kumar 0279	EEE	2024	9.61	Male	Coimbatore	C#;.NET;Azure	Yes	No	Placed	BluePeak Systems	630000
+DUPTEST-0280	Vikram Bose 0280	ME	2025	7.18	Female	Kolkata	Figma;HTML;CSS	Yes	No	Not Placed		0
+DUPTEST-0281	Diya Iyer 0281	CSE	2022	9.07	Female	Jaipur	Python;SQL;Power BI	Yes	Yes	Placed	Summit Software	870000
+DUPTEST-0282	Sneha Joshi 0282	IT	2023	8.15	Female	Kochi	Excel;SQL;Tableau	Yes	No	Placed	Riverstone Tech	510000
+DUPTEST-0283	Akash Pillai 0283	IT	2024	8.38	Female	Chennai	Python;Django;PostgreSQL	Yes	No	Placed	Vertex Manufacturing	850000
+DUPTEST-0284	Meera Das 0284	AIML	2025	7.9	Non-binary	Bengaluru	Python;Django;PostgreSQL	Yes	No	Placed	Oakwell HealthTech	1700000
+DUPTEST-0285	Pooja Naidu 0285	CSBS	2022	8.68	Female	Jaipur	JavaScript;React;Node.js	No	Yes	Not Placed		0
+DUPTEST-0286	Vikram Bose 0286	CSBS	2023	7.55	Male	Pune		Yes	No	Placed	Pioneer Networks	1720000
+DUPTEST-0287	Zoya Rao 0287	CSBS	2024	6.79	Male	Bengaluru	Figma;HTML;CSS	No	No	Placed	Silveroak Consulting	530000
+DUPTEST-0288	Vikram Singh 0288	AIML	2025	6.49	Male	Vijayawada	JavaScript;React;Node.js	Yes	No	Placed	Riverstone Tech	1800000
+DUPTEST-0289	Aditi Kumar 0289	EEE	2022	8.79	Non-binary	Jaipur	Java;Spring;REST APIs	Yes	Yes	Placed	Evergreen Data	470000
+DUPTEST-0290	Kavya Iyer 0290	ECE	2023	6.43	Non-binary		AWS;Docker;Kubernetes	Yes	Yes	Not Placed		0
+DUPTEST-0291	Kiran Bose 0291	ECE	2024	7.01	Male	Mysuru	Java;Spring;REST APIs	No	No	Placed	Sunrise Fintech	1720000
+DUPTEST-0292	Sneha Reddy 0292	EEE	2025	6.38	Female	Mysuru	AWS;Docker;Kubernetes	Yes	Yes	Placed	Sunrise Fintech	810000
+DUPTEST-0293	Aarav Bose 0293	CSBS	2022	9.18	Male	Chennai	Excel;SQL;Tableau	Yes	Yes	Placed	Cedarline Analytics	1570000
+DUPTEST-0294	Kavya Patel 0294	AIML	2023	6.67	Female	Kolkata	Python;Machine Learning;Pandas	No	Yes	Placed	Cedarline Analytics	1120000
+DUPTEST-0295	Neha Khan 0295	ECE	2024	6.85	Female	Pune	Figma;HTML;CSS	Yes	No	Not Placed		0
+DUPTEST-0296	Arjun Menon 0296	IT	2025	9.43	Female	Jaipur	JavaScript;React;Node.js	No	No	Placed	Riverstone Tech	720000
+DUPTEST-0297	Kiran Kumar 0297	CSE	2022	8.02	Male	Kochi	Python;SQL;Power BI	Yes	No	Placed	Meridian Cloud	1600000
+DUPTEST-0298	Akash Rao 0298	AIML	2023	8.25	Non-binary	Mysuru	Python;Django;PostgreSQL	No	No	Placed	Northstar Digital	1180000
+DUPTEST-0299	Neha Sharma 0299	IT	2024	8.74	Female	Pune		Yes	No	Placed	Maplewave Technologies	1120000
+DUPTEST-0300	Neha Rao 0300	CSBS	2025	6.3	Female	Mysuru	AWS;Docker;Kubernetes	No	No	Not Placed		0
+DUPTEST-0301	Varun Reddy 0301	CE	2022	6.66	Female	Hyderabad	C++;Embedded Systems;MATLAB	No	Yes	Placed	OrbitWorks	1460000
+DUPTEST-0302	Sneha Menon 0302	EEE	2023	8.22	Male	Mumbai	Python;Machine Learning;Pandas	Yes	No	Placed	Lighthouse Systems	540000
+DUPTEST-0303	Aarav Nair 0303	CSBS	2024	7.42	Male	Chennai	Figma;HTML;CSS	Yes	Yes	Placed	Westwind Robotics	690000
+DUPTEST-0304	Aarav Mishra 0304	CSE	2025	6.06	Female	Bengaluru	Excel;SQL;Tableau	Yes	No	Placed	Oakwell HealthTech	1240000
+DUPTEST-0305	Nikhil Kumar 0305	ME	2022	6.52	Non-binary	Hyderabad	C#;.NET;Azure	Yes	Yes	Not Placed		0
+DUPTEST-0306	Nikhil Joshi 0306	CE	2023	9.31	Male	Kochi	JavaScript;React;Node.js	No	Yes	Placed	Lighthouse Systems	350000
+DUPTEST-0307	Zoya Das 0307	EEE	2024	6.02	Female	Vijayawada	C#;.NET;Azure	No	Yes	Placed	Summit Software	860000
+DUPTEST-0308	Rahul Pillai 0308	CE	2025	8.61	Female	Mumbai	Python;Django;PostgreSQL	No	Yes	Placed	Clearwater Cyber	1260000
+DUPTEST-0309	Zoya Kumar 0309	ME	2022	9.6	Non-binary	Coimbatore	Python;Django;PostgreSQL	Yes	No	Placed	Westwind Robotics	860000
+DUPTEST-0310	Zoya Sharma 0310	ECE	2023	8.83	Female	Chennai	Java;Spring;REST APIs	Yes	Yes	Not Placed		0
+DUPTEST-0311	Sneha Kumar 0311	ECE	2024	6.71	Female	Kolkata	C#;.NET;Azure	Yes	Yes	Placed	Skybridge Solutions	400000
+DUPTEST-0312	Akash Khan 0312	ECE	2025	6.66	Non-binary	Vijayawada		Yes	Yes	Placed	Keystone Mobility	1310000
+DUPTEST-0313	Ishaan Verma 0313	EEE	2022	8.43	Male	Bengaluru	Python;SQL;Power BI	No	No	Placed	Evergreen Data	1690000
+DUPTEST-0314	Zoya Pillai 0314	EEE	2023	6.92	Non-binary	Kolkata	Java;Spring;REST APIs	No	No	Placed	Keystone Mobility	1510000
+DUPTEST-0315	Ishaan Shetty 0315	EEE	2024	7.37	Non-binary	Kolkata	AWS;Docker;Kubernetes	Yes	No	Not Placed		0
+DUPTEST-0316	Riya Joshi 0316	AIML	2025	8.05	Male	Mumbai	Python;SQL;Power BI	No	Yes	Placed	Riverstone Tech	510000
+DUPTEST-0317	Riya Bose 0317	CSE	2022	8.45	Non-binary	Chennai	Java;Spring;REST APIs	Yes	Yes	Placed	Northstar Digital	1660000
+DUPTEST-0318	Ananya Khan 0318	EEE	2023	7.25	Non-binary	Hyderabad	Excel;SQL;Tableau	No	Yes	Placed	Clearwater Cyber	430000
+DUPTEST-0319	Sneha Iyer 0319	AIML	2024	6.7	Female		C#;.NET;Azure	No	Yes	Placed	Cobalt Commerce	1800000
+DUPTEST-0320	Aditi Nair 0320	CSBS	2025	9.64	Non-binary	Chennai	Python;Machine Learning;Pandas	No	No	Not Placed		0
+DUPTEST-0321	Rahul Reddy 0321	ME	2022	8.25	Female	Vijayawada	Java;Spring;REST APIs	No	No	Placed	Westwind Robotics	480000
+DUPTEST-0322	Kiran Nair 0322	ME	2023	8.03	Non-binary	Coimbatore	Python;Django;PostgreSQL	Yes	Yes	Placed	Redwood Innovations	530000
+DUPTEST-0323	Neha Mishra 0323	ECE	2024	7.83	Non-binary	Jaipur	C#;.NET;Azure	Yes	Yes	Placed	Vertex Manufacturing	1630000
+DUPTEST-0324	Sneha Reddy 0324	EEE	2025	8.7	Male	Bengaluru	Python;Machine Learning;Pandas	Yes	No	Placed	Skybridge Solutions	1640000
+DUPTEST-0325	Arjun Sharma 0325	EEE	2022	7.07	Female	Mumbai		Yes	No	Not Placed		0
+DUPTEST-0326	Ishaan Khan 0326	IT	2023	7.18	Male	Hyderabad	JavaScript;React;Node.js	Yes	No	Placed	Cedarline Analytics	1020000
+DUPTEST-0327	Meera Shetty 0327	CE	2024	6.69	Male	Mysuru	Python;Django;PostgreSQL	Yes	Yes	Placed	OrbitWorks	390000
+DUPTEST-0328	Neha Verma 0328	CE	2025	7.12	Male	Mumbai	Python;Django;PostgreSQL	No	No	Placed	HorizonStack	1400000
+DUPTEST-0329	Kavya Das 0329	EEE	2022	6.8	Non-binary	Mysuru	Python;Machine Learning;Pandas	No	Yes	Placed	Pioneer Networks	450000
+DUPTEST-0330	Kiran Nair 0330	CSBS	2023	9.26	Non-binary	Kolkata	C++;Embedded Systems;MATLAB	Yes	Yes	Not Placed		0
+DUPTEST-0331	Vikram Patel 0331	ECE	2024	8.92	Non-binary	Kolkata	Python;SQL;Power BI	No	Yes	Placed	Westwind Robotics	1090000
+DUPTEST-0332	Aditi Kumar 0332	CSE	2025	6.11	Male	Vijayawada	JavaScript;React;Node.js	No	No	Placed	Evergreen Data	950000
+DUPTEST-0333	Riya Ghosh 0333	CSE	2022	9.13	Female	Vijayawada	C++;Embedded Systems;MATLAB	Yes	No	Placed	Skybridge Solutions	330000
+DUPTEST-0334	Meera Gupta 0334	ECE	2023	9.09	Male	Pune	Java;Spring;REST APIs	No	No	Placed	Riverstone Tech	340000
+DUPTEST-0335	Aarav Menon 0335	EEE	2024	7.59	Non-binary	Mumbai	Python;Machine Learning;Pandas	Yes	No	Not Placed		0
+DUPTEST-0336	Neha Nair 0336	AIML	2025	6.24	Non-binary	Jaipur	Figma;HTML;CSS	No	Yes	Placed	Cobalt Commerce	460000
+DUPTEST-0337	Sanjay Mishra 0337	CE	2022	8.29	Non-binary	Pune	Python;Machine Learning;Pandas	No	Yes	Placed	Keystone Mobility	1550000
+DUPTEST-0338	Riya Nair 0338	ECE	2023	8.06	Female	Delhi		No	No	Placed	HorizonStack	1110000
+DUPTEST-0339	Rahul Shetty 0339	AIML	2024	7.43	Male	Chennai	Figma;HTML;CSS	Yes	Yes	Placed	Cobalt Commerce	1490000
+DUPTEST-0340	Zoya Kumar 0340	IT	2025	6.92	Non-binary	Kochi	Java;Spring;REST APIs	No	Yes	Not Placed		0
+DUPTEST-0341	Kavya Kumar 0341	ECE	2022	9.1	Female	Mumbai	Python;Machine Learning;Pandas	Yes	No	Placed	Skybridge Solutions	1280000
+DUPTEST-0342	Rahul Khan 0342	CE	2023	9.06	Male	Mysuru	Python;SQL;Power BI	No	No	Placed	Evergreen Data	1760000
+DUPTEST-0343	Aditi Singh 0343	CSE	2024	9.7	Female	Kochi	C#;.NET;Azure	No	Yes	Placed	Pioneer Networks	850000
+DUPTEST-0344	Neha Das 0344	CSBS	2025	7.96	Non-binary	Pune	C#;.NET;Azure	No	No	Placed	Oakwell HealthTech	1710000
+DUPTEST-0345	Ananya Khan 0345	CSE	2022	8.55	Non-binary	Jaipur	Java;Spring;REST APIs	Yes	Yes	Not Placed		0
+DUPTEST-0346	Ananya Joshi 0346	EEE	2023	7.37	Male	Kolkata	Excel;SQL;Tableau	No	Yes	Placed	Maplewave Technologies	1440000
+DUPTEST-0347	Ishaan Ghosh 0347	ECE	2024	7.41	Non-binary	Coimbatore	Python;Django;PostgreSQL	Yes	No	Placed	Sunrise Fintech	1460000
+DUPTEST-0348	Akash Bose 0348	EEE	2025	7.75	Male		C++;Embedded Systems;MATLAB	No	No	Placed	Northstar Digital	1520000
+DUPTEST-0349	Aditi Iyer 0349	CSBS	2022	6.52	Non-binary	Pune	Java;Spring;REST APIs	Yes	Yes	Placed	Keystone Mobility	1340000
+DUPTEST-0350	Ananya Iyer 0350	CSE	2023	8.84	Non-binary	Delhi	JavaScript;React;Node.js	No	No	Not Placed		0
+DUPTEST-0351	Aditi Ghosh 0351	CSE	2024	7.7	Male	Mumbai		Yes	No	Placed	HorizonStack	620000
+DUPTEST-0352	Neha Iyer 0352	AIML	2025	9.32	Male	Mysuru	Figma;HTML;CSS	No	Yes	Placed	Maplewave Technologies	1610000
+DUPTEST-0353	Kiran Joshi 0353	EEE	2022	7.5	Male	Chennai	Python;SQL;Power BI	Yes	Yes	Placed	Granite Bay Software	1290000
+DUPTEST-0354	Varun Bose 0354	CSE	2023	7.69	Female	Mumbai	JavaScript;React;Node.js	No	Yes	Placed	Redwood Innovations	940000
+DUPTEST-0355	Neha Gupta 0355	CSBS	2024	8.34	Male	Delhi	AWS;Docker;Kubernetes	No	Yes	Not Placed		0
+DUPTEST-0356	Pooja Patel 0356	ECE	2025	8.2	Male	Hyderabad	AWS;Docker;Kubernetes	No	No	Placed	Summit Software	770000
+DUPTEST-0357	Varun Reddy 0357	ECE	2022	8.24	Non-binary	Mysuru	C#;.NET;Azure	No	Yes	Placed	Sunrise Fintech	500000
+DUPTEST-0358	Aarav Patel 0358	ME	2023	7.82	Male	Pune	Excel;SQL;Tableau	No	No	Placed	Cedarline Analytics	1690000
+DUPTEST-0359	Nikhil Verma 0359	CE	2024	6.68	Female	Delhi	Python;Machine Learning;Pandas	No	Yes	Placed	Granite Bay Software	530000
+DUPTEST-0360	Arjun Shetty 0360	AIML	2025	9.45	Female	Mysuru	Python;Django;PostgreSQL	No	Yes	Not Placed		0
+DUPTEST-0361	Riya Khan 0361	ECE	2022	8.52	Non-binary	Jaipur	C#;.NET;Azure	Yes	No	Placed	Summit Software	1710000
+DUPTEST-0362	Ananya Patel 0362	AIML	2023	7.26	Male	Jaipur	AWS;Docker;Kubernetes	No	No	Placed	Silveroak Consulting	510000
+DUPTEST-0363	Varun Reddy 0363	CSBS	2024	7.65	Non-binary	Hyderabad	Figma;HTML;CSS	No	Yes	Placed	Pioneer Networks	1390000
+DUPTEST-0364	Riya Khan 0364	CSBS	2025	7.4	Female	Delhi		No	Yes	Placed	Oakwell HealthTech	1360000
+DUPTEST-0365	Nikhil Kumar 0365	CSBS	2022	9.38	Male	Kolkata	Python;Machine Learning;Pandas	Yes	Yes	Not Placed		0
+DUPTEST-0366	Kavya Bose 0366	ECE	2023	6.81	Male	Chennai	Excel;SQL;Tableau	Yes	No	Placed	Cobalt Commerce	870000
+DUPTEST-0367	Ananya Gupta 0367	EEE	2024	8.56	Female	Coimbatore	Java;Spring;REST APIs	No	No	Placed	Riverstone Tech	690000
+DUPTEST-0368	Varun Das 0368	ME	2025	6.59	Non-binary	Pune	Python;Django;PostgreSQL	Yes	No	Placed	Lighthouse Systems	1220000
+DUPTEST-0369	Sneha Shetty 0369	CE	2022	9.97	Male	Mysuru	C#;.NET;Azure	No	Yes	Placed	Granite Bay Software	970000
+DUPTEST-0370	Akash Iyer 0370	CSE	2023	6.04	Male	Chennai	AWS;Docker;Kubernetes	Yes	No	Not Placed		0
+DUPTEST-0371	Ananya Ghosh 0371	IT	2024	8.91	Male	Mumbai	Python;SQL;Power BI	Yes	Yes	Placed	Silveroak Consulting	370000
+DUPTEST-0372	Nikhil Ghosh 0372	CSE	2025	6.24	Male	Mysuru	AWS;Docker;Kubernetes	Yes	No	Placed	Maplewave Technologies	650000
+DUPTEST-0373	Zoya Joshi 0373	EEE	2022	9.03	Male	Kolkata	Figma;HTML;CSS	Yes	Yes	Placed	Skybridge Solutions	830000
+DUPTEST-0374	Arjun Gupta 0374	CE	2023	7.34	Female	Mysuru	Figma;HTML;CSS	No	Yes	Placed	Clearwater Cyber	1620000
+DUPTEST-0375	Sneha Joshi 0375	CSBS	2024	6.03	Male	Bengaluru	Excel;SQL;Tableau	Yes	Yes	Not Placed		0
+DUPTEST-0376	Aditi Bose 0376	CSE	2025	9.5	Female	Pune	C++;Embedded Systems;MATLAB	No	Yes	Placed	Summit Software	400000
+DUPTEST-0377	Arjun Das 0377	CE	2022	8.02	Non-binary			Yes	Yes	Placed	HorizonStack	1800000
+DUPTEST-0378	Sanjay Das 0378	CSE	2023	9.84	Female	Hyderabad	Java;Spring;REST APIs	No	Yes	Placed	Riverstone Tech	430000
+DUPTEST-0379	Ishaan Ghosh 0379	EEE	2024	7.43	Non-binary	Delhi	Figma;HTML;CSS	No	Yes	Placed	Redwood Innovations	1090000
+DUPTEST-0380	Diya Singh 0380	ME	2025	8.99	Male	Coimbatore	C++;Embedded Systems;MATLAB	Yes	No	Not Placed		0
+DUPTEST-0381	Ananya Shetty 0381	ECE	2022	9.39	Non-binary	Delhi	AWS;Docker;Kubernetes	Yes	No	Placed	BluePeak Systems	820000
+DUPTEST-0382	Aarav Naidu 0382	ECE	2023	7.44	Male	Vijayawada	C++;Embedded Systems;MATLAB	No	Yes	Placed	Vertex Manufacturing	1570000
+DUPTEST-0383	Meera Das 0383	CSE	2024	6.61	Female	Bengaluru	Excel;SQL;Tableau	No	No	Placed	Sunrise Fintech	1550000
+DUPTEST-0384	Zoya Rao 0384	AIML	2025	8.62	Female	Chennai	C#;.NET;Azure	No	Yes	Placed	Maplewave Technologies	570000
+DUPTEST-0385	Aditi Ghosh 0385	ME	2022	9.17	Non-binary	Jaipur	Python;Django;PostgreSQL	No	Yes	Not Placed		0
+DUPTEST-0386	Zoya Mishra 0386	CSE	2023	9.81	Female	Coimbatore	C#;.NET;Azure	Yes	No	Placed	HorizonStack	410000
+DUPTEST-0387	Sanjay Singh 0387	ECE	2024	6.27	Non-binary	Chennai	Excel;SQL;Tableau	Yes	No	Placed	Westwind Robotics	860000
+DUPTEST-0388	Rahul Mishra 0388	ECE	2025	9.03	Non-binary	Mysuru	C#;.NET;Azure	No	Yes	Placed	Skybridge Solutions	1760000
+DUPTEST-0389	Pooja Iyer 0389	CSBS	2022	7.32	Non-binary	Coimbatore	Python;SQL;Power BI	No	Yes	Placed	Granite Bay Software	750000
+DUPTEST-0390	Vikram Khan 0390	ME	2023	6.52	Non-binary	Pune		No	No	Not Placed		0
+DUPTEST-0391	Neha Bose 0391	AIML	2024	7.12	Non-binary	Hyderabad	Java;Spring;REST APIs	No	No	Placed	Cobalt Commerce	670000
+DUPTEST-0392	Meera Ghosh 0392	IT	2025	9.7	Male	Kolkata	Python;Django;PostgreSQL	No	Yes	Placed	BluePeak Systems	1210000
+DUPTEST-0393	Aditi Reddy 0393	EEE	2022	9.02	Non-binary	Mysuru	Figma;HTML;CSS	Yes	No	Placed	Cobalt Commerce	990000
+DUPTEST-0394	Sneha Ghosh 0394	ECE	2023	9.93	Male	Coimbatore	JavaScript;React;Node.js	No	Yes	Placed	Westwind Robotics	1200000
+DUPTEST-0395	Arjun Singh 0395	CSBS	2024	6.16	Male	Mysuru	Python;Machine Learning;Pandas	Yes	No	Not Placed		0
+DUPTEST-0396	Aditi Singh 0396	ME	2025	9.79	Female	Pune	Java;Spring;REST APIs	No	No	Placed	BluePeak Systems	820000
+DUPTEST-0397	Nikhil Verma 0397	CSE	2022	8.69	Female	Delhi	C++;Embedded Systems;MATLAB	No	No	Placed	Sunrise Fintech	1270000
+DUPTEST-0398	Zoya Khan 0398	ME	2023	8.67	Non-binary	Mumbai	Java;Spring;REST APIs	Yes	Yes	Placed	Northstar Digital	620000
+DUPTEST-0399	Varun Bose 0399	CSBS	2024	8.82	Non-binary	Jaipur	Figma;HTML;CSS	Yes	No	Placed	Copperfield Labs	820000
+DUPTEST-0400	Sanjay Khan 0400	CSE	2025	9.41	Male	Kolkata	C#;.NET;Azure	Yes	Yes	Not Placed		0
+DUPTEST-0401	Varun Rao 0401	CSE	2022	9.96	Non-binary	Coimbatore	JavaScript;React;Node.js	No	No	Placed	Meridian Cloud	640000
+DUPTEST-0402	Neha Shetty 0402	CE	2023	9.09	Male	Vijayawada	Python;Django;PostgreSQL	Yes	Yes	Placed	BrightPath AI	1600000
+DUPTEST-0403	Sneha Gupta 0403	CSBS	2024	6.99	Male	Delhi		No	Yes	Placed	Granite Bay Software	490000
+DUPTEST-0404	Ananya Ghosh 0404	AIML	2025	7.05	Non-binary	Jaipur	C#;.NET;Azure	No	No	Placed	Meridian Cloud	1530000
+DUPTEST-0405	Diya Menon 0405	EEE	2022	9.9	Female	Pune	C#;.NET;Azure	No	No	Not Placed		0
+DUPTEST-0406	Sanjay Mishra 0406	IT	2023	6.19	Female		JavaScript;React;Node.js	No	No	Placed	Vertex Manufacturing	300000
+DUPTEST-0407	Riya Shetty 0407	ME	2024	7.62	Male	Pune	AWS;Docker;Kubernetes	Yes	No	Placed	Vertex Manufacturing	830000
+DUPTEST-0408	Rahul Joshi 0408	CSE	2025	9.49	Non-binary	Chennai	Excel;SQL;Tableau	Yes	Yes	Placed	Sunrise Fintech	1120000
+DUPTEST-0409	Ananya Patel 0409	CE	2022	9.03	Male	Jaipur	JavaScript;React;Node.js	No	Yes	Placed	BluePeak Systems	410000
+DUPTEST-0410	Nikhil Joshi 0410	ME	2023	8.85	Male	Delhi	Python;Machine Learning;Pandas	Yes	No	Not Placed		0
+DUPTEST-0411	Akash Pillai 0411	ECE	2024	9.03	Non-binary	Chennai	Python;Django;PostgreSQL	Yes	Yes	Placed	Cobalt Commerce	830000
+DUPTEST-0412	Vikram Menon 0412	CSBS	2025	9.17	Non-binary	Coimbatore	Python;Django;PostgreSQL	No	No	Placed	Granite Bay Software	380000
+DUPTEST-0413	Pooja Menon 0413	AIML	2022	8.68	Male	Pune	Python;Machine Learning;Pandas	No	No	Placed	Lighthouse Systems	1250000
+DUPTEST-0414	Vikram Verma 0414	ME	2023	6.13	Male	Bengaluru	Python;Machine Learning;Pandas	No	No	Placed	Keystone Mobility	1290000
+DUPTEST-0415	Rahul Mishra 0415	ME	2024	8.08	Female	Mysuru	Figma;HTML;CSS	No	Yes	Not Placed		0
+DUPTEST-0416	Aarav Naidu 0416	IT	2025	9.3	Non-binary	Bengaluru		No	Yes	Placed	Granite Bay Software	1220000
+DUPTEST-0417	Diya Verma 0417	CSBS	2022	9.07	Non-binary	Pune	C++;Embedded Systems;MATLAB	Yes	No	Placed	Northstar Digital	1060000
+DUPTEST-0418	Diya Patel 0418	IT	2023	6.1	Non-binary	Coimbatore	Figma;HTML;CSS	Yes	No	Placed	Skybridge Solutions	1410000
+DUPTEST-0419	Ananya Menon 0419	IT	2024	6.74	Female	Delhi	Python;Machine Learning;Pandas	No	Yes	Placed	Silveroak Consulting	510000
+DUPTEST-0420	Neha Ghosh 0420	CSE	2025	8.36	Non-binary	Kochi	JavaScript;React;Node.js	No	No	Not Placed		0
+DUPTEST-0421	Sneha Pillai 0421	IT	2022	9.96	Male	Kolkata	C#;.NET;Azure	No	No	Placed	Meridian Cloud	1660000
+DUPTEST-0422	Akash Iyer 0422	ME	2023	9.54	Male	Jaipur	Java;Spring;REST APIs	Yes	No	Placed	BrightPath AI	610000
+DUPTEST-0423	Vikram Naidu 0423	ME	2024	6.58	Non-binary	Kolkata	JavaScript;React;Node.js	Yes	No	Placed	Northstar Digital	1420000
+DUPTEST-0424	Meera Shetty 0424	CE	2025	7.58	Female	Kochi	Figma;HTML;CSS	Yes	Yes	Placed	Cedarline Analytics	1690000
+DUPTEST-0425	Diya Sharma 0425	EEE	2022	7.6	Non-binary	Kochi	C++;Embedded Systems;MATLAB	No	Yes	Not Placed		0
+DUPTEST-0426	Neha Verma 0426	CSBS	2023	9.58	Male	Pune	C#;.NET;Azure	Yes	Yes	Placed	Cobalt Commerce	1180000
+DUPTEST-0427	Pooja Rao 0427	IT	2024	8.04	Female	Mumbai	C#;.NET;Azure	Yes	No	Placed	Redwood Innovations	450000
+DUPTEST-0428	Arjun Singh 0428	CE	2025	6.9	Female	Bengaluru	C#;.NET;Azure	No	No	Placed	Clearwater Cyber	300000
+DUPTEST-0429	Aditi Pillai 0429	ME	2022	6.4	Non-binary	Coimbatore		Yes	No	Placed	Silveroak Consulting	1750000
+DUPTEST-0430	Ananya Joshi 0430	CE	2023	7.21	Non-binary	Jaipur	C#;.NET;Azure	Yes	Yes	Not Placed		0
+DUPTEST-0431	Rahul Bose 0431	IT	2024	8.82	Female	Jaipur	C#;.NET;Azure	Yes	No	Placed	Westwind Robotics	1620000
+DUPTEST-0432	Diya Verma 0432	EEE	2025	8.27	Male	Kochi	Python;SQL;Power BI	No	No	Placed	Oakwell HealthTech	750000
+DUPTEST-0433	Nikhil Bose 0433	AIML	2022	7.83	Non-binary	Pune	Python;SQL;Power BI	No	Yes	Placed	Lighthouse Systems	340000
+DUPTEST-0434	Akash Nair 0434	ME	2023	9.46	Female	Pune	Python;Machine Learning;Pandas	No	No	Placed	Oakwell HealthTech	1230000
+DUPTEST-0435	Meera Naidu 0435	IT	2024	7.34	Female		Python;Machine Learning;Pandas	No	No	Not Placed		0
+DUPTEST-0436	Ananya Iyer 0436	IT	2025	6.62	Male	Pune	Figma;HTML;CSS	No	No	Placed	Redwood Innovations	660000
+DUPTEST-0437	Kavya Patel 0437	AIML	2022	6.34	Non-binary	Jaipur	Python;Django;PostgreSQL	No	No	Placed	Northstar Digital	630000
+DUPTEST-0438	Zoya Pillai 0438	AIML	2023	7.06	Male	Hyderabad	JavaScript;React;Node.js	Yes	Yes	Placed	HorizonStack	970000
+DUPTEST-0439	Kavya Sharma 0439	AIML	2024	9.81	Male	Coimbatore	Excel;SQL;Tableau	No	No	Placed	Oakwell HealthTech	680000
+DUPTEST-0440	Arjun Gupta 0440	EEE	2025	7.97	Male	Mysuru	Python;SQL;Power BI	No	Yes	Not Placed		0
+DUPTEST-0441	Sneha Shetty 0441	EEE	2022	7.5	Female	Vijayawada	C#;.NET;Azure	No	No	Placed	OrbitWorks	1050000
+DUPTEST-0442	Riya Iyer 0442	ME	2023	7.31	Non-binary	Jaipur		No	Yes	Placed	Vertex Manufacturing	1530000
+DUPTEST-0443	Sanjay Menon 0443	IT	2024	9.15	Male	Hyderabad	Excel;SQL;Tableau	No	No	Placed	Oakwell HealthTech	1500000
+DUPTEST-0444	Aarav Patel 0444	CSBS	2025	6.02	Male	Coimbatore	Figma;HTML;CSS	No	No	Placed	Copperfield Labs	650000
+DUPTEST-0445	Meera Bose 0445	CSE	2022	9.92	Female	Coimbatore	C++;Embedded Systems;MATLAB	No	No	Not Placed		0
+DUPTEST-0446	Diya Rao 0446	CSE	2023	8.42	Female	Kochi	AWS;Docker;Kubernetes	No	Yes	Placed	Redwood Innovations	830000
+DUPTEST-0447	Vikram Sharma 0447	CSE	2024	6.16	Female	Hyderabad	JavaScript;React;Node.js	No	Yes	Placed	HorizonStack	1170000
+DUPTEST-0448	Sneha Rao 0448	CSBS	2025	6.51	Non-binary	Kochi	C#;.NET;Azure	Yes	No	Placed	BluePeak Systems	490000
+DUPTEST-0449	Pooja Sharma 0449	ME	2022	9.26	Non-binary	Pune	C++;Embedded Systems;MATLAB	Yes	Yes	Placed	Pioneer Networks	1240000
+DUPTEST-0450	Aditi Gupta 0450	CE	2023	8.79	Male	Mumbai	Python;Django;PostgreSQL	No	Yes	Not Placed		0
+DUPTEST-0451	Zoya Khan 0451	AIML	2024	8.63	Male	Jaipur	Python;Machine Learning;Pandas	Yes	No	Placed	Oakwell HealthTech	1290000
+DUPTEST-0452	Sanjay Joshi 0452	AIML	2025	7.25	Male	Bengaluru	Python;Machine Learning;Pandas	Yes	Yes	Placed	Clearwater Cyber	730000
+DUPTEST-0453	Pooja Ghosh 0453	EEE	2022	9.89	Male	Mumbai	Python;Machine Learning;Pandas	No	Yes	Placed	HorizonStack	400000
+DUPTEST-0454	Nikhil Nair 0454	CE	2023	8.23	Non-binary	Delhi	Python;Machine Learning;Pandas	No	No	Placed	BluePeak Systems	450000
+DUPTEST-0455	Nikhil Singh 0455	ECE	2024	8.51	Female	Mysuru		Yes	No	Not Placed		0
+DUPTEST-0456	Arjun Bose 0456	ME	2025	8.15	Non-binary	Bengaluru	Python;Machine Learning;Pandas	No	No	Placed	Lighthouse Systems	730000
+DUPTEST-0457	Riya Joshi 0457	ECE	2022	7.36	Female	Hyderabad	C++;Embedded Systems;MATLAB	No	Yes	Placed	Copperfield Labs	1060000
+DUPTEST-0458	Vikram Pillai 0458	EEE	2023	7.82	Male	Hyderabad	Figma;HTML;CSS	No	No	Placed	Summit Software	1310000
+DUPTEST-0459	Riya Singh 0459	ME	2024	9.9	Male	Jaipur	Excel;SQL;Tableau	No	Yes	Placed	Silveroak Consulting	1100000
+DUPTEST-0460	Akash Nair 0460	ME	2025	6.53	Male	Pune	Java;Spring;REST APIs	Yes	Yes	Not Placed		0
+DUPTEST-0461	Ishaan Khan 0461	CSE	2022	8.97	Female	Delhi	Java;Spring;REST APIs	Yes	Yes	Placed	Cedarline Analytics	720000
+DUPTEST-0462	Aarav Kumar 0462	CSE	2023	7.86	Non-binary	Mumbai	Python;SQL;Power BI	No	Yes	Placed	HorizonStack	1340000
+DUPTEST-0463	Aarav Pillai 0463	ME	2024	6.85	Male	Pune	C#;.NET;Azure	No	No	Placed	Clearwater Cyber	360000
+DUPTEST-0464	Aditi Joshi 0464	IT	2025	6.83	Non-binary		Java;Spring;REST APIs	Yes	Yes	Placed	Maplewave Technologies	1220000
+DUPTEST-0465	Kiran Joshi 0465	CSBS	2022	9.85	Male	Mumbai	Python;SQL;Power BI	Yes	Yes	Not Placed		0
+DUPTEST-0466	Kiran Gupta 0466	IT	2023	7.16	Male	Jaipur	AWS;Docker;Kubernetes	Yes	No	Placed	Pioneer Networks	1800000
+DUPTEST-0467	Rahul Das 0467	ME	2024	8.2	Female	Coimbatore	Python;SQL;Power BI	No	Yes	Placed	BrightPath AI	1300000
+DUPTEST-0468	Sanjay Patel 0468	CSE	2025	7.23	Non-binary	Kochi		Yes	Yes	Placed	Granite Bay Software	700000
+DUPTEST-0469	Vikram Naidu 0469	ECE	2022	7.07	Male	Delhi	Python;Machine Learning;Pandas	Yes	Yes	Placed	Keystone Mobility	850000
+DUPTEST-0470	Ishaan Naidu 0470	CE	2023	7.04	Male	Jaipur	C++;Embedded Systems;MATLAB	No	Yes	Not Placed		0
+DUPTEST-0471	Nikhil Pillai 0471	AIML	2024	7.08	Male	Bengaluru	Python;Machine Learning;Pandas	No	Yes	Placed	Pioneer Networks	1070000
+DUPTEST-0472	Ananya Shetty 0472	ECE	2025	8.41	Male	Mumbai	C#;.NET;Azure	No	No	Placed	Vertex Manufacturing	440000
+DUPTEST-0473	Sanjay Gupta 0473	IT	2022	6.09	Male	Pune	Figma;HTML;CSS	No	No	Placed	BluePeak Systems	1490000
+DUPTEST-0474	Ishaan Naidu 0474	ME	2023	8.34	Female	Mysuru	C#;.NET;Azure	No	Yes	Placed	HorizonStack	1510000
+DUPTEST-0475	Rahul Shetty 0475	ECE	2024	6.66	Non-binary	Pune	Excel;SQL;Tableau	No	No	Not Placed		0
+DUPTEST-0476	Meera Iyer 0476	IT	2025	9.96	Female	Mumbai	JavaScript;React;Node.js	Yes	No	Placed	Oakwell HealthTech	1210000
+DUPTEST-0477	Pooja Bose 0477	ME	2022	9.91	Non-binary	Delhi	Figma;HTML;CSS	No	No	Placed	Meridian Cloud	1060000
+DUPTEST-0478	Nikhil Reddy 0478	IT	2023	8.4	Male	Kochi	Excel;SQL;Tableau	Yes	No	Placed	Cobalt Commerce	1450000
+DUPTEST-0479	Neha Das 0479	IT	2024	8.74	Female	Pune	C#;.NET;Azure	No	Yes	Placed	OrbitWorks	1430000
+DUPTEST-0480	Rahul Das 0480	IT	2025	6.19	Male	Jaipur	Python;SQL;Power BI	Yes	Yes	Not Placed		0
+DUPTEST-0481	Ananya Kumar 0481	ME	2022	7.94	Female	Coimbatore		No	Yes	Placed	HorizonStack	320000
+DUPTEST-0482	Akash Reddy 0482	CSE	2023	8.68	Non-binary	Jaipur	C++;Embedded Systems;MATLAB	Yes	No	Placed	Cobalt Commerce	1340000
+DUPTEST-0483	Ananya Nair 0483	EEE	2024	7.47	Female	Mysuru	Python;Machine Learning;Pandas	No	No	Placed	Westwind Robotics	1430000
+DUPTEST-0484	Zoya Pillai 0484	IT	2025	8.89	Non-binary	Vijayawada	Python;SQL;Power BI	No	No	Placed	HorizonStack	1040000
+DUPTEST-0485	Rahul Naidu 0485	CSBS	2022	8.44	Non-binary	Pune	AWS;Docker;Kubernetes	Yes	Yes	Not Placed		0
+DUPTEST-0486	Akash Verma 0486	CSBS	2023	6.18	Female	Vijayawada	Java;Spring;REST APIs	Yes	Yes	Placed	Cedarline Analytics	710000
+DUPTEST-0487	Akash Das 0487	CSBS	2024	8.3	Male	Kolkata	JavaScript;React;Node.js	Yes	No	Placed	Redwood Innovations	910000
+DUPTEST-0488	Akash Singh 0488	CSBS	2025	9.29	Male	Delhi	Python;Django;PostgreSQL	Yes	No	Placed	Cedarline Analytics	470000
+DUPTEST-0489	Rahul Shetty 0489	CSBS	2022	9.25	Male	Jaipur	C++;Embedded Systems;MATLAB	Yes	Yes	Placed	Cedarline Analytics	1320000
+DUPTEST-0490	Kiran Khan 0490	AIML	2023	9.17	Non-binary	Delhi	Python;SQL;Power BI	Yes	No	Not Placed		0
+DUPTEST-0491	Pooja Khan 0491	CE	2024	9.66	Female	Pune	Java;Spring;REST APIs	Yes	No	Placed	Clearwater Cyber	870000
+DUPTEST-0492	Pooja Naidu 0492	EEE	2025	8.96	Non-binary	Pune	Java;Spring;REST APIs	No	No	Placed	Vertex Manufacturing	1390000
+DUPTEST-0493	Sneha Rao 0493	CE	2022	8.06	Male		Figma;HTML;CSS	Yes	No	Placed	Oakwell HealthTech	500000
+DUPTEST-0494	Kavya Sharma 0494	IT	2023	8.38	Male	Vijayawada		Yes	No	Placed	Skybridge Solutions	520000
+DUPTEST-0495	Ishaan Joshi 0495	CE	2024	8.22	Female	Delhi	Python;Django;PostgreSQL	No	No	Not Placed		0
+DUPTEST-0496	Akash Singh 0496	EEE	2025	6.58	Non-binary	Coimbatore	JavaScript;React;Node.js	Yes	No	Placed	Skybridge Solutions	1380000
+DUPTEST-0497	Vikram Gupta 0497	EEE	2022	8.49	Male	Jaipur	Excel;SQL;Tableau	No	No	Placed	Silveroak Consulting	1520000
+DUPTEST-0498	Rahul Shetty 0498	CSE	2023	8.66	Male	Jaipur	Python;Machine Learning;Pandas	Yes	Yes	Placed	OrbitWorks	490000
+DUPTEST-0499	Varun Menon 0499	CSBS	2024	9.78	Male	Kolkata	Python;Machine Learning;Pandas	Yes	No	Placed	Granite Bay Software	440000
+DUPTEST-0500	Sneha Pillai 0500	ECE	2025	9.04	Non-binary	Kochi	Python;Machine Learning;Pandas	No	Yes	Not Placed		0
+DUPTEST-0001	Ananya Nair 0001	EEE	2022	9.28	Male	Mumbai	Java;Spring;REST APIs	Yes	No	Placed	Clearwater Cyber	1200000
+DUPTEST-0002	Neha Menon 0002	ME	2023	8.58	Male	Coimbatore	Excel;SQL;Tableau	No	Yes	Placed	Summit Software	1250000
+DUPTEST-0003	Sanjay Mishra 0003	ME	2024	9.81	Female	Kochi	AWS;Docker;Kubernetes	No	Yes	Placed	Cobalt Commerce	1640000
+DUPTEST-0004	Pooja Khan 0004	IT	2025	7.14	Male	Vijayawada	C++;Embedded Systems;MATLAB	No	No	Placed	Evergreen Data	1790000
+DUPTEST-0005	Sanjay Joshi 0005	AIML	2022	7.35	Female	Chennai	Python;Machine Learning;Pandas	Yes	Yes	Not Placed		0
+DUPTEST-0006	Kavya Ghosh 0006	ME	2023	9.01	Male	Kolkata	AWS;Docker;Kubernetes	Yes	No	Placed	Evergreen Data	1660000
+DUPTEST-0007	Aarav Bose 0007	ME	2024	6.27	Non-binary	Chennai	AWS;Docker;Kubernetes	Yes	Yes	Placed	Pioneer Networks	1000000
+DUPTEST-0008	Zoya Patel 0008	IT	2025	8.9	Non-binary	Kolkata	JavaScript;React;Node.js	No	No	Placed	Keystone Mobility	500000
+DUPTEST-0009	Rahul Rao 0009	CE	2022	6.04	Non-binary	Vijayawada	Java;Spring;REST APIs	No	Yes	Placed	Northstar Digital	1580000
+DUPTEST-0010	Aditi Patel 0010	IT	2023	9.88	Non-binary	Chennai	C#;.NET;Azure	No	No	Not Placed		0
+DUPTEST-0011	Sanjay Reddy 0011	ME	2024	6.33	Male	Mumbai	Excel;SQL;Tableau	No	No	Placed	BrightPath AI	1220000
+DUPTEST-0012	Meera Verma 0012	AIML	2025	9.54	Male	Mumbai	C#;.NET;Azure	Yes	Yes	Placed	Copperfield Labs	1150000
+DUPTEST-0013	Akash Reddy 0013	AIML	2022	9.06	Male	Kolkata		No	Yes	Placed	Evergreen Data	1070000
+DUPTEST-0014	Varun Iyer 0014	CE	2023	6.63	Non-binary	Vijayawada	AWS;Docker;Kubernetes	No	No	Placed	Summit Software	1620000
+DUPTEST-0015	Nikhil Khan 0015	IT	2024	9.4	Female	Jaipur	Figma;HTML;CSS	No	No	Not Placed		0
+DUPTEST-0016	Akash Singh 0016	CSBS	2025	8.36	Non-binary	Kochi	C++;Embedded Systems;MATLAB	No	No	Placed	HorizonStack	1450000
+DUPTEST-0017	Nikhil Singh 0017	CSBS	2022	6.87	Female	Mysuru	Excel;SQL;Tableau	Yes	Yes	Placed	Cobalt Commerce	1160000
+DUPTEST-0018	Rahul Mishra 0018	AIML	2023	8.88	Non-binary	Mysuru	AWS;Docker;Kubernetes	Yes	Yes	Placed	Redwood Innovations	1640000
+DUPTEST-0019	Vikram Das 0019	ECE	2024	7.87	Male	Mumbai	C++;Embedded Systems;MATLAB	Yes	No	Placed	HorizonStack	340000
+DUPTEST-0020	Ananya Reddy 0020	EEE	2025	9.54	Female	Vijayawada	Python;SQL;Power BI	Yes	No	Not Placed		0
+DUPTEST-0021	Vikram Das 0021	EEE	2022	6.06	Non-binary	Hyderabad	Figma;HTML;CSS	Yes	Yes	Placed	BluePeak Systems	460000
+DUPTEST-0022	Neha Naidu 0022	AIML	2023	6.61	Female	Bengaluru	AWS;Docker;Kubernetes	No	No	Placed	Maplewave Technologies	1270000
+DUPTEST-0023	Akash Menon 0023	AIML	2024	9.38	Male	Kolkata	Python;Machine Learning;Pandas	No	No	Placed	Vertex Manufacturing	1450000
+DUPTEST-0024	Akash Naidu 0024	EEE	2025	8.77	Female	Pune	Java;Spring;REST APIs	Yes	Yes	Placed	Copperfield Labs	320000
+DUPTEST-0025	Vikram Reddy 0025	EEE	2022	8.31	Male	Pune	AWS;Docker;Kubernetes	Yes	Yes	Not Placed		0

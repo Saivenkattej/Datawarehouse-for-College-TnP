@@ -1,0 +1,13 @@
+{% extends 'tnp/base.html' %}
+
+{% block title %}Sign in | Campus Data Hub{% endblock %}
+{% block page_title %}Welcome to Campus Data Hub{% endblock %}
+{% block page_intro %}Sign in to a workspace tailored to your role.{% endblock %}
+
+{% block content %}
+<section class="login-choice-grid">
+    <article class="panel login-choice student-choice"><span class="eyebrow">For students</span><h2>View your placement journey</h2><p>Check your academic profile and placement records linked to your student account.</p><a class="button" href="{% url 'student_login' %}">Student login</a><a class="text-link register-link" href="{% url 'student_register' %}">Register student account →</a></article>
+    <article class="panel login-choice faculty-choice"><span class="eyebrow">For faculty</span><h2>Staff warehouse workspace</h2><p>Access the placement dashboard, student directories, analytics, and data tools with staff-level permissions.</p><a class="button button-secondary" href="{% url 'faculty_login' %}">Faculty login</a><a class="text-link register-link" href="{% url 'faculty_register' %}">Register faculty account →</a></article>
+</section>
+<p class="login-help">Student accounts with a matching stored email activate automatically. Student records without an email and all faculty registrations require administrator approval.</p>
+{% endblock %}

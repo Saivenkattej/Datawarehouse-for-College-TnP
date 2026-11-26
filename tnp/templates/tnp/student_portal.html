@@ -1,0 +1,44 @@
+{% extends 'tnp/base.html' %}
+
+{% block title %}My Student Portal | Campus Data Hub{% endblock %}
+{% block page_title %}My student portal{% endblock %}
+{% block page_intro %}Your academic profile and placement records.{% endblock %}
+
+{% block content %}
+{% if student %}
+<section class="section-heading"><div><span class="eyebrow">Personal academic record</span><h2>{{ student.name }}</h2></div></section>
+<section class="cards student-cards">
+    <article class="card"><h3>Roll number</h3><p>{{ student.roll_no }}</p></article>
+    <article class="card"><h3>Department</h3><p>{{ student.department }}</p></article>
+    <article class="card"><h3>Passed-out year</h3><p>{{ student.year }}</p></article>
+    <article class="card"><h3>CGPA</h3><p>{{ student.cgpa|floatformat:2 }}</p></article>
+</section>
+<section class="panel table-panel"><div class="panel-heading"><div><span class="eyebrow">Your records</span><h2>Placement history</h2></div></div><div class="table-wrap"><table>
+    <thead><tr><th>Type</th><th>Company</th><th>Industry</th><th>Package</th><th>Placement year</th><th>Status</th></tr></thead>
+    <tbody>{% for placement in placements %}<tr><td>{{ placement.get_opportunity_type_display }}</td><td>{{ placement.company.company_name }}</td><td>{{ placement.company.industry|default:'—' }}</td><td>{{ placement.package_lpa|floatformat:2 }} LPA</td><td>{{ placement.placement_year }}</td><td>{{ placement.status }}</td></tr>{% empty %}<tr><td colspan="6" class="empty-state">No placement records are currently linked to your account.</td></tr>{% endfor %}</tbody>
+</table></div></section>
+<section class="panel table-panel"><div class="panel-heading"><div><span class="eyebrow">College placement directory</span><h2>All student placement records</h2></div><span class="panel-mark">{{ all_placement_count }}</span></div>
+    <p class="login-help">Visible to signed-in student accounts: student names, departments, companies, packages, placement years, and statuses.</p>
+    <form method="get" class="filter-bar directory-filters" action="{% url 'student_dashboard' %}">
+        <div><label for="directory-department">Department</label><select id="directory-department" name="department"><option value="">All departments</option>{% for department_option in directory_departments %}<option value="{{ department_option }}" {% if selected_department == department_option %}selected{% endif %}>{{ department_option }}</option>{% endfor %}</select></div>
+        <div><label for="directory-year">Passed-out year</label><select id="directory-year" name="passed_out_year"><option value="">All years</option>{% for year_option in directory_years %}<option value="{{ year_option }}" {% if selected_year == year_option %}selected{% endif %}>{{ year_option }}</option>{% endfor %}</select></div>
+        <div><label for="directory-opportunity">Opportunity</label><select id="directory-opportunity" name="opportunity_type"><option value="">Jobs and internships</option><option value="job" {% if selected_opportunity_type == 'job' %}selected{% endif %}>Jobs</option><option value="internship" {% if selected_opportunity_type == 'internship' %}selected{% endif %}>Internships</option></select></div>
+        <div class="directory-search"><label for="directory-search">Search student name</label><input id="directory-search" name="search" type="search" value="{{ search_name }}" placeholder="Enter a student name"></div>
+        <button class="button" type="submit">Apply filters</button>
+        {% if selected_department or selected_year or search_name or selected_opportunity_type %}<a class="text-link" href="{% url 'student_dashboard' %}">Clear filters</a>{% endif %}
+    </form>
+    <p><a class="button button-secondary" href="{% url 'placement_export' %}?{% if selected_department %}department={{ selected_department|urlencode }}{% endif %}{% if selected_year %}{% if selected_department %}&amp;{% endif %}passed_out_year={{ selected_year }}{% endif %}{% if search_name %}{% if selected_department or selected_year %}&amp;{% endif %}search={{ search_name|urlencode }}{% endif %}{% if selected_opportunity_type %}{% if selected_department or selected_year or search_name %}&amp;{% endif %}opportunity_type={{ selected_opportunity_type }}{% endif %}">Download filtered records as CSV</a></p>
+    <div class="table-wrap"><table>
+        <thead><tr><th>Roll number</th><th>Student</th><th>Department</th><th>Passed-out year</th><th>Type</th><th>Company</th><th>Industry</th><th>Package</th><th>Placement year</th><th>Status</th></tr></thead>
+        <tbody>{% for placement in all_placements_page %}<tr><td>{{ placement.student.roll_no }}</td><td>{{ placement.student.name }}</td><td>{{ placement.student.department }}</td><td>{{ placement.student.year }}</td><td>{{ placement.get_opportunity_type_display }}</td><td>{{ placement.company.company_name }}</td><td>{{ placement.company.industry|default:'—' }}</td><td>{{ placement.package_lpa|floatformat:2 }} LPA</td><td>{{ placement.placement_year }}</td><td>{{ placement.status }}</td></tr>{% empty %}<tr><td colspan="10" class="empty-state">No placement records are available yet.</td></tr>{% endfor %}</tbody>
+    </table></div>
+    {% if all_placements_page.has_other_pages %}<nav class="pagination" aria-label="Placement records pages">
+        {% if all_placements_page.has_previous %}<a class="button button-secondary" href="?page={{ all_placements_page.previous_page_number }}{% if selected_department %}&amp;department={{ selected_department|urlencode }}{% endif %}{% if selected_year %}&amp;passed_out_year={{ selected_year }}{% endif %}{% if search_name %}&amp;search={{ search_name|urlencode }}{% endif %}{% if selected_opportunity_type %}&amp;opportunity_type={{ selected_opportunity_type }}{% endif %}">← Previous</a>{% endif %}
+        <span>Page {{ all_placements_page.number }} of {{ all_placements_page.paginator.num_pages }}</span>
+        {% if all_placements_page.has_next %}<a class="button button-secondary" href="?page={{ all_placements_page.next_page_number }}{% if selected_department %}&amp;department={{ selected_department|urlencode }}{% endif %}{% if selected_year %}&amp;passed_out_year={{ selected_year }}{% endif %}{% if search_name %}&amp;search={{ search_name|urlencode }}{% endif %}{% if selected_opportunity_type %}&amp;opportunity_type={{ selected_opportunity_type }}{% endif %}">Next →</a>{% endif %}
+    </nav>{% endif %}
+</section>
+{% else %}
+<section class="notice">This login is not linked to a student record yet. Contact your warehouse administrator to complete the account setup.</section>
+{% endif %}
+{% endblock %}

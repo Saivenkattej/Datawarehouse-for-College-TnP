@@ -1,0 +1,30 @@
+{% extends 'tnp/base.html' %}
+
+{% block title %}Register {{ role|title }} Account | Campus Data Hub{% endblock %}
+{% block page_title %}Register {{ role }} account{% endblock %}
+{% block page_intro %}{% if role == 'student' %}Link your sign-in to your existing student record.{% else %}Request a faculty account for the staff warehouse workspace.{% endif %}{% endblock %}
+
+{% block content %}
+<section class="panel auth-panel">
+    {% if submitted %}
+        <span class="eyebrow">Registration received</span>
+        {% if role == 'student' and auto_approved %}
+            <h2>Your account is ready</h2>
+            <p class="login-help">Your email matched the student record. You can sign in now with your roll number and the password you just created.</p>
+        {% else %}
+            <h2>Waiting for administrator approval</h2>
+            {% if role == 'student' %}<p class="login-help">Your roll number matched a record without a stored email. The administrator must verify your request before sign-in.</p>{% else %}<p class="login-help">Faculty access includes staff-level warehouse tools, so an administrator must review and activate your account before sign-in.</p>{% endif %}
+        {% endif %}
+        {% if role == 'student' %}<a class="button button-secondary" href="{% url 'student_login' %}">Return to student login</a>{% else %}<a class="button button-secondary" href="{% url 'faculty_login' %}">Return to faculty login</a>{% endif %}
+    {% else %}
+        {% if role == 'faculty' %}<p class="notice warning">Faculty accounts receive staff-level access. Registration stays inactive until approved by an administrator.</p>{% else %}<p class="notice">Enter a roll number and email that match your existing student record to activate automatically. If the record has no email, an administrator must approve the request.</p>{% endif %}
+        <form method="post" class="auth-form">
+            {% csrf_token %}
+            {{ form.non_field_errors }}
+            {% for field in form %}<label>{{ field.label }}{{ field }}{% if field.help_text %}<small class="login-help">{{ field.help_text }}</small>{% endif %}{% for error in field.errors %}<small class="field-error">{{ error }}</small>{% endfor %}</label>{% endfor %}
+            <button class="button" type="submit">Submit registration</button>
+        </form>
+        <p class="login-help">Already registered? {% if role == 'student' %}<a href="{% url 'student_login' %}">Return to student login</a>{% else %}<a href="{% url 'faculty_login' %}">Return to faculty login</a>{% endif %}.</p>
+    {% endif %}
+</section>
+{% endblock %}

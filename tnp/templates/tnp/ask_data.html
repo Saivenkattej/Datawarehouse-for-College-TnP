@@ -1,0 +1,31 @@
+{% extends 'tnp/base.html' %}
+
+{% block title %}Ask the Warehouse | Campus Data Hub{% endblock %}
+{% block page_title %}Ask the Warehouse{% endblock %}
+{% block page_intro %}Explore college placement data with a question in plain language.{% endblock %}
+
+{% block content %}
+<section class="query-hero">
+    <span class="eyebrow">Self-service analytics</span>
+    <h2>What would you like to know?</h2>
+    <p>Ask about student counts, department outcomes, employer hiring, or placement packages.</p>
+    <form method="post" class="query-form">
+        {% csrf_token %}
+        <label class="visually-hidden" for="warehouse-question">Your question</label>
+        <input id="warehouse-question" type="text" name="question" placeholder="Which department has the highest placement rate?" value="{{ question }}" required>
+        <button type="submit">Ask question <span aria-hidden="true">→</span></button>
+    </form>
+</section>
+
+{% if answer %}<section class="answer-panel" aria-live="polite"><span class="eyebrow">Warehouse response</span><h2>Your answer</h2><p>{{ answer }}</p></section>{% endif %}
+
+<section class="section-heading section-heading-spaced"><div><span class="eyebrow">Query ideas</span><h2>Questions you can ask</h2></div></section>
+<section class="question-grid">
+    <div class="question-card"><span>01</span><p>What is the average package?</p></div>
+    <div class="question-card"><span>02</span><p>What is the highest package?</p></div>
+    <div class="question-card"><span>03</span><p>Which department has the highest placement rate?</p></div>
+    <div class="question-card"><span>04</span><p>Which company hired the most students?</p></div>
+    <div class="question-card"><span>05</span><p>How many students are unplaced?</p></div>
+    <div class="question-card"><span>06</span><p>How many students are in CSE?</p></div>
+</section>
+{% endblock %}

@@ -1,0 +1,23 @@
+{% extends 'tnp/base.html' %}
+
+{% block title %}My Profile | Campus Data Hub{% endblock %}
+{% block page_title %}My profile{% endblock %}
+{% block page_intro %}Your signed-in account and campus details.{% endblock %}
+
+{% block content %}
+<section class="panel auth-panel">
+    <span class="eyebrow">Account profile</span>
+    <h2>{{ user.get_full_name|default:user.get_username }}</h2>
+    <dl class="profile-details">
+        <div><dt>Username</dt><dd>{{ user.get_username }}</dd></div>
+        <div><dt>Role</dt><dd>{{ role_label }}</dd></div>
+        <div><dt>Email</dt><dd>{{ user.email|default:"Not provided" }}</dd></div>
+        {% if department %}<div><dt>Department</dt><dd>{{ department }}</dd></div>{% endif %}
+        {% if student %}
+        <div><dt>Roll number</dt><dd>{{ student.roll_no }}</dd></div>
+        <div><dt>Passed-out year</dt><dd>{{ student.year }}</dd></div>
+        {% endif %}
+    </dl>
+    {% if profile.role == 'faculty' %}<p class="login-help">Faculty access is managed by your campus administrator. Contact them to update your account details.</p>{% endif %}
+</section>
+{% endblock %}

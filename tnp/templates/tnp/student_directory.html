@@ -1,0 +1,32 @@
+{% extends 'tnp/base.html' %}
+
+{% block title %}{{ directory_title }} | Campus Data Hub{% endblock %}
+{% block page_title %}{{ directory_title }}{% endblock %}
+{% block page_intro %}{{ directory_subtitle }}{% endblock %}
+
+{% block content %}
+<section class="section-heading">
+    <div><span class="eyebrow">Student directory</span><h2>{{ student_count }} student{{ student_count|pluralize }}</h2></div>
+                <a class="button button-secondary" href="{% url 'dashboard' %}?{% if selected_passed_out_year %}passed_out_year={{ selected_passed_out_year }}{% endif %}{% if selected_opportunity_type %}{% if selected_passed_out_year %}&amp;{% endif %}opportunity_type={{ selected_opportunity_type }}{% endif %}">Back to overview</a>
+</section>
+{% include 'tnp/_passed_out_year_filter.html' %}
+<p><a class="button button-secondary" href="{% url 'placement_export' %}?{% if department %}department={{ department|urlencode }}{% endif %}{% if company_name %}{% if department %}&amp;{% endif %}company={{ company_name|urlencode }}{% endif %}{% if selected_passed_out_year %}{% if department or company_name %}&amp;{% endif %}passed_out_year={{ selected_passed_out_year }}{% endif %}{% if selected_opportunity_type %}{% if department or company_name or selected_passed_out_year %}&amp;{% endif %}opportunity_type={{ selected_opportunity_type }}{% endif %}{% if search_name %}{% if department or company_name or selected_passed_out_year or selected_opportunity_type %}&amp;{% endif %}search={{ search_name|urlencode }}{% endif %}">Download filtered records as CSV</a></p>
+<section class="panel table-panel">
+    <div class="table-wrap"><table>
+        <thead><tr><th>Roll number</th><th>Student</th><th>Department</th><th>Passed-out year</th><th>CGPA</th><th>Email</th><th>Placement details</th></tr></thead>
+        <tbody>
+        {% for student in students %}
+            <tr>
+                <td>{{ student.roll_no }}</td><td>{{ student.name }}</td><td>{{ student.department|default:"—" }}</td>
+                <td>{{ student.year }}</td><td>{{ student.cgpa|floatformat:2 }}</td><td>{{ student.email|default:"—" }}</td>
+                <td class="placement-list">
+                    {% for placement in student.directory_placements %}
+                        <span><strong>{{ placement.company.company_name }}</strong> · {{ placement.get_opportunity_type_display }} · {{ placement.package_lpa|floatformat:2 }} LPA · {{ placement.placement_year }} · {{ placement.status }}</span>
+                    {% empty %}<span class="muted-text">No placement recorded</span>{% endfor %}
+                </td>
+            </tr>
+        {% empty %}<tr><td colspan="7" class="empty-state">No students match this selection.</td></tr>{% endfor %}
+        </tbody>
+    </table></div>
+</section>
+{% endblock %}
