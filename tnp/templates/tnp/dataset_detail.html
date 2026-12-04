@@ -5,6 +5,7 @@
 {% block page_intro %}{{ dataset.department|default:"Department not specified" }} · {{ dataset.get_opportunity_type_display|default:"Opportunity not specified" }} · {{ dataset.data_domain|title }} domain · imported {{ dataset.created_at|date:"d M Y, H:i" }}.{% endblock %}
 
 {% block content %}
+<section class="panel dataset-ai-insights"><span class="eyebrow">AI-assisted exploration</span><h2>Understand this dataset</h2><p>Generate observations from schema and aggregate quality statistics. Source rows are not sent to the AI provider.</p><form method="post">{% csrf_token %}<button type="submit" name="action" value="ai_insights">Generate dataset insights</button></form>{% if ai_insights %}<p class="notice">{{ ai_insights }}</p>{% endif %}</section>
 <section class="section-heading"><div><span class="eyebrow">Dataset quality profile</span><h2>Stored {{ dataset.stored_rows }} of {{ dataset.total_rows }} source rows</h2></div><a class="button button-secondary" href="{% url 'dataset_catalog' %}">Back to catalog</a></section>
 <section class="cards">
     <article class="card"><h3>Rows in warehouse</h3><p>{{ dataset.stored_rows }}</p></article>

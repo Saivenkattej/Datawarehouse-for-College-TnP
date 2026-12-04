@@ -61,7 +61,9 @@ class StudentRegistrationForm(PasswordPairForm):
                 self.add_error("email", "Use the email address already recorded for this student. Contact the administrator if it needs updating.")
             else:
                 self.student_record = student
-                self.auto_approve = bool(student.email)
+                # A matching address is not proof of mailbox ownership. All
+                # public registrations require an administrator to activate.
+                self.auto_approve = False
                 self.validate_password(student.roll_no, email)
         return cleaned
 

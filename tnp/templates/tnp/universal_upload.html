@@ -73,7 +73,7 @@
         const mapping = JSON.parse(mappingInput.value || '{}');
         const section = document.createElement('section'); section.className = 'column-mapping-section';
         addText(section, 'h3', 'Map columns to warehouse fields');
-        addText(section, 'p', 'Optional: assign unfamiliar column names to a standard field, then preview again before importing.', 'login-help');
+        addText(section, 'p', 'AI-suggested matches are preselected when confidence is clear. Ambiguous headers are left unmapped; confirm their meaning before assigning a field.', 'login-help');
         const list = document.createElement('div'); list.className = 'column-mapping-list';
         columns.forEach((column) => {
             const row = document.createElement('label'); row.className = 'column-mapping-row';
@@ -84,9 +84,13 @@
                 const option = document.createElement('option'); option.value = value; option.textContent = label;
                 select.appendChild(option);
             });
-            select.value = mapping[column] || '';
+            select.value = mapping[column] || (window.aiSuggestedMapping && window.aiSuggestedMapping[column]) || '';
             row.appendChild(select); list.appendChild(row);
         });
+        if (!Object.keys(mapping).length && window.aiSuggestedMapping) {
+            Object.assign(mapping, window.aiSuggestedMapping);
+            mappingInput.value = JSON.stringify(mapping);
+        }
         section.appendChild(list); preview.appendChild(section);
     };
     previewButton.addEventListener('click', async () => {
@@ -103,6 +107,7 @@
             const result = await response.json();
             preview.replaceChildren();
             if (!response.ok) throw new Error(result.error || 'Could not preview this file.');
+            window.aiSuggestedMapping = result.ai_mapping || {};
             addText(preview, 'h3', 'Cleaned data preview');
             addText(preview, 'p', `${result.dataset_type} · ${result.loaded_rows} rows ready · ${result.rejected_rows} empty rows skipped · ${result.duplicate_rows} duplicates removed · ${result.missing_values} missing values`, 'login-help');
             addText(preview, 'h3', 'Warehouse quality checks');

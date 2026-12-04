@@ -144,6 +144,11 @@ tbody tr:last-child td { border-bottom: 0; }
 .query-hero > p { color: var(--muted); font-size: .88rem; }
 .query-form { display: flex; align-items: stretch; gap: 9px; margin-top: 20px; }
 .query-form input { flex: 1; min-width: 0; padding: 12px 14px; border: 1px solid #d1dce7; border-radius: 9px; color: var(--ink); font: inherit; }
+.dataset-query-form { flex-wrap: wrap; }
+.dataset-query-form label { align-self: center; color: var(--muted); font-size: .78rem; font-weight: 700; }
+.dataset-query-form select { min-width: 220px; max-width: 100%; padding: 12px 32px 12px 12px; border: 1px solid #d1dce7; border-radius: 9px; background: #fff; color: var(--ink); font: inherit; }
+.dataset-query-form input { flex: 1 1 280px; }
+.dataset-export-form { display: flex; align-items: center; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
 input:focus { outline: 3px solid #dcecf9; border-color: var(--blue); }
 .answer-panel { margin-top: 16px; padding: 21px 24px; border-left: 4px solid var(--orange); }
 .answer-panel h2 { margin-bottom: 8px; }

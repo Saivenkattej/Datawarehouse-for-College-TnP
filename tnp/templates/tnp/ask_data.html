@@ -2,30 +2,64 @@
 
 {% block title %}Ask the Warehouse | Campus Data Hub{% endblock %}
 {% block page_title %}Ask the Warehouse{% endblock %}
-{% block page_intro %}Explore college placement data with a question in plain language.{% endblock %}
+{% block page_intro %}Analyze any imported dataset using its own column names, or ask about placement metrics.{% endblock %}
 
 {% block content %}
 <section class="query-hero">
-    <span class="eyebrow">Self-service analytics</span>
-    <h2>What would you like to know?</h2>
-    <p>Ask about student counts, department outcomes, employer hiring, or placement packages.</p>
-    <form method="post" class="query-form">
+    <span class="eyebrow">AI-assisted dataset analysis</span>
+    <h2>Ask a question about your data</h2>
+    <p>Ask across all imported datasets or select one dataset to filter, calculate summaries, group, sort, or export rows. AI receives only the question and column names; warehouse rows stay in this application.</p>
+    {% if not gemini_configured %}<p class="notice">AI planning is not configured. Common filters, summaries, groupings, and sorting still work through the local query planner; add <code>GEMINI_API_KEY</code> to enable flexible natural-language requests.</p>{% endif %}
+    <form method="post" class="query-form dataset-query-form">
         {% csrf_token %}
+        <label for="dataset-select">Dataset</label>
+        <select id="dataset-select" name="dataset_id">
+            <option value="all"{% if selected_dataset_id == "all" or not selected_dataset_id %} selected{% endif %}>All imported warehouse datasets</option>
+            {% for dataset in datasets %}
+                <option value="{{ dataset.pk }}"{% if selected_dataset_id == dataset.pk|stringformat:"s" %} selected{% endif %}>{{ dataset.filename }} · {{ dataset.stored_rows }} rows</option>
+            {% endfor %}
+        </select>
         <label class="visually-hidden" for="warehouse-question">Your question</label>
-        <input id="warehouse-question" type="text" name="question" placeholder="Which department has the highest placement rate?" value="{{ question }}" required>
-        <button type="submit">Ask question <span aria-hidden="true">→</span></button>
+        <input id="warehouse-question" type="text" name="question" maxlength="500" placeholder="e.g. Show the top 10 products by revenue" value="{{ question }}" required>
+        <button type="submit" name="action" value="analyze">Analyze <span aria-hidden="true">→</span></button>
     </form>
 </section>
 
 {% if answer %}<section class="answer-panel" aria-live="polite"><span class="eyebrow">Warehouse response</span><h2>Your answer</h2><p>{{ answer }}</p></section>{% endif %}
+{% if error %}<p class="notice error dataset-note" role="alert">{{ error }}</p>{% endif %}
 
-<section class="section-heading section-heading-spaced"><div><span class="eyebrow">Query ideas</span><h2>Questions you can ask</h2></div></section>
+{% if result %}
+<section class="answer-panel dataset-query-result" aria-live="polite">
+    <span class="eyebrow">Dataset result</span>
+    <h2>{{ result.summary }}</h2>
+    {% if result.explanation %}<p>{{ result.explanation }}</p>{% endif %}
+    <div class="table-wrap">
+        <table>
+            <thead><tr>{% for column in result.columns %}<th>{{ column }}</th>{% endfor %}</tr></thead>
+            <tbody>
+                {% for row in result.rows %}<tr>{% for value in row %}<td>{{ value }}</td>{% endfor %}</tr>
+                {% empty %}<tr><td colspan="{{ result.columns|length }}" class="empty-state">No matching rows.</td></tr>{% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+<form method="post" class="dataset-export-form">
+    {% csrf_token %}
+    <input type="hidden" name="dataset_id" value="{{ selected_dataset_id }}">
+    <input type="hidden" name="question" value="{{ question }}">
+    <input type="hidden" name="plan_token" value="{{ result.export_token }}">
+    <button type="submit" name="action" value="export" class="button button-secondary">Export matching rows as CSV</button>
+    <span class="login-help">Exports all rows matching the interpreted filter in original upload order.</span>
+</form>
+{% endif %}
+
+<section class="section-heading section-heading-spaced"><div><span class="eyebrow">Try a question</span><h2>Examples</h2></div></section>
 <section class="question-grid">
-    <div class="question-card"><span>01</span><p>What is the average package?</p></div>
-    <div class="question-card"><span>02</span><p>What is the highest package?</p></div>
-    <div class="question-card"><span>03</span><p>Which department has the highest placement rate?</p></div>
-    <div class="question-card"><span>04</span><p>Which company hired the most students?</p></div>
-    <div class="question-card"><span>05</span><p>How many students are unplaced?</p></div>
-    <div class="question-card"><span>06</span><p>How many students are in CSE?</p></div>
+    <div class="question-card"><span>01</span><p>How many rows have status “active”?</p></div>
+    <div class="question-card"><span>02</span><p>What is the average of the amount column?</p></div>
+    <div class="question-card"><span>03</span><p>Group records by category and count them.</p></div>
+    <div class="question-card"><span>04</span><p>Show the 10 highest values in the score column.</p></div>
+    <div class="question-card"><span>05</span><p>Filter rows where region contains “north”.</p></div>
+    <div class="question-card"><span>06</span><p>What is the highest recorded package?</p></div>
 </section>
 {% endblock %}

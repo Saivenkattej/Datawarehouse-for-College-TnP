@@ -2,19 +2,29 @@
 
 from functools import wraps
 import csv
+import io
+import json
 
+from django.conf import settings
 from django.contrib.auth import get_user_model
 from django.contrib.auth import authenticate, login, logout
 from django.contrib.auth.decorators import login_required
 from django.contrib import messages
+from django.core import signing
 from django.core.paginator import Paginator
 from django.db.models import Avg, Count, Max, Prefetch, Q, Sum
-from django.http import HttpResponse, HttpResponseForbidden, JsonResponse
+from django.http import HttpResponse, HttpResponseForbidden, JsonResponse, StreamingHttpResponse
 from django.shortcuts import get_object_or_404, redirect, render
 from django.utils import timezone
 from django.utils.http import url_has_allowed_host_and_scheme
 
-from .etl.loader import load_dataset
+from .etl.loader import load_dataset, suggest_header_mapping, summarize_dataset_with_ai
+from .etl.dataset_query import (
+    DatasetQueryError,
+    execute_dataset_query,
+    iter_filtered_rows,
+    plan_dataset_query,
+)
 from .etl.olap import (
     get_company_analysis,
     get_department_analysis,
@@ -35,6 +45,8 @@ from .models import (
 )
 
 MAX_DATASET_UPLOAD_BYTES = 50 * 1024 * 1024
+MAX_DATASET_ROWS = 100_000
+MAX_DATASET_COLUMNS = 250
 
 
 def _profile_role(user):
@@ -188,11 +200,9 @@ def student_dashboard(request):
         selected_year = int(request.GET.get("passed_out_year", ""))
     except (TypeError, ValueError):
         selected_year = None
-    all_placements = Placement.objects.select_related(
-        "student", "company"
-    ).order_by("-placement_year", "student__department", "student__roll_no")
-    if selected_department:
-        all_placements = all_placements.filter(student__department=selected_department)
+    all_placements = Placement.objects.filter(
+        student=student
+    ).select_related("student", "company").order_by("-placement_year")
     if selected_opportunity:
         all_placements = all_placements.filter(opportunity_type=selected_opportunity)
     if selected_year is not None:
@@ -206,13 +216,6 @@ def student_dashboard(request):
         "placements": placements,
         "all_placements_page": all_placements_page,
         "all_placement_count": placement_paginator.count,
-        "directory_departments": Student.objects.order_by("department")
-        .values_list("department", flat=True).distinct(),
-        "directory_years": _available_passed_out_years(),
-        "selected_department": selected_department,
-        "selected_year": selected_year,
-        "search_name": search_name,
-        "selected_opportunity_type": selected_opportunity,
     })
 
 
@@ -463,14 +466,16 @@ def universal_upload(request):
             else:
                 messages.error(request, summary)
         except Exception as exc:
+            # Avoid storing parser internals, paths, or request-derived data
+            # in an administrator-visible history message.
             ETLJob.objects.create(
                 filename=uploaded_file.name[:255],
                 dataset_type="unknown",
                 status="FAILED",
-                message=str(exc),
+                message="Import failed. Check the file format and required fields, then try again.",
                 uploaded_by=request.user,
             )
-            messages.error(request, str(exc))
+            messages.error(request, "Import failed. Check the file format and required fields, then try again.")
         return redirect("etl_history")
 
     departments = (
@@ -496,8 +501,14 @@ def preview_upload(request):
     if uploaded_file.size > MAX_DATASET_UPLOAD_BYTES:
         return JsonResponse({"error": "Dataset files must be 50 MB or smaller."}, status=413)
     try:
+        if department and len(department) > 100:
+            return JsonResponse({"error": "Department must be 100 characters or fewer."}, status=400)
+        if opportunity_type not in {"internship", "job"}:
+            return JsonResponse({"error": "Choose a valid opportunity type."}, status=400)
         if year_value:
             year_value = int(year_value)
+            if not 1900 <= year_value <= 2100:
+                return JsonResponse({"error": "Passed-out year must be between 1900 and 2100."}, status=400)
         result = load_dataset(
             uploaded_file,
             passed_out_year=year_value or None,
@@ -507,7 +518,27 @@ def preview_upload(request):
             column_mapping=request.POST.get("column_mapping", "{}"),
         )
     except Exception as exc:
-        return JsonResponse({"error": str(exc)}, status=400)
+        if isinstance(exc, ValueError):
+            return JsonResponse({"error": str(exc)}, status=400)
+        return JsonResponse({"error": "The dataset could not be processed. Check its format and contents."}, status=400)
+    if result["total_rows"] > MAX_DATASET_ROWS or result["column_count"] > MAX_DATASET_COLUMNS:
+        return JsonResponse({"error": "Dataset exceeds the supported limit of 100,000 rows and 250 columns."}, status=413)
+    ai_mapping = suggest_header_mapping(result["columns"])
+    ambiguous_terms = {"name", "full_name", "title", "type", "year", "status", "id"}
+    result["ai_ambiguous_headers"] = [
+        source for source in ai_mapping
+        if source.strip().lower().replace(" ", "_") in ambiguous_terms
+    ]
+    result["ai_mapping"] = {
+        source: target for source, target in ai_mapping.items()
+        if source not in result["ai_ambiguous_headers"]
+    }
+    if result["ai_ambiguous_headers"]:
+        result["quality_checks"].append({
+            "status": "warning",
+            "label": "AI mapping needs confirmation",
+            "detail": "These headers can mean different things and were not mapped automatically: " + ", ".join(result["ai_ambiguous_headers"]) + ". Choose their intended fields below if appropriate.",
+        })
     return JsonResponse(result)
 
 
@@ -643,19 +674,20 @@ def olap_dashboard(request):
     """Show dimensional summaries by department, company, and year."""
     passed_out_years, selected_year = _passed_out_year_filter(request)
     selected_opportunity, opportunity_types = _opportunity_filter(request)
+    context = {
+        "passed_out_years": passed_out_years,
+        "selected_passed_out_year": selected_year,
+        "selected_opportunity_type": selected_opportunity,
+        "opportunity_types": opportunity_types,
+        "summary": get_placement_summary(selected_year, selected_opportunity),
+        "departments": get_department_analysis(selected_year, selected_opportunity),
+        "companies": get_company_analysis(selected_year, selected_opportunity),
+        "years": get_year_analysis(selected_year, selected_opportunity),
+    }
     return render(
         request,
         "tnp/olap_dashboard.html",
-        {
-            "passed_out_years": passed_out_years,
-            "selected_passed_out_year": selected_year,
-            "selected_opportunity_type": selected_opportunity,
-            "opportunity_types": opportunity_types,
-            "summary": get_placement_summary(selected_year, selected_opportunity),
-            "departments": get_department_analysis(selected_year, selected_opportunity),
-            "companies": get_company_analysis(selected_year, selected_opportunity),
-            "years": get_year_analysis(selected_year, selected_opportunity),
-        },
+        context,
     )
 
 
@@ -736,17 +768,136 @@ def student_directory(request):
 
 @role_required("admin")
 def ask_data(request):
-    """Answer supported natural-language questions about warehouse data."""
+    """Answer placement questions or analyze arbitrary imported datasets."""
     question = ""
     answer = None
+    error = None
+    result = None
+    selected_dataset_id = ""
+    datasets = WarehouseDataset.objects.all()
     if request.method == "POST":
         question = request.POST.get("question", "").strip()
-        answer = answer_question(question)
+        selected_dataset_id = request.POST.get("dataset_id", "").strip()
+        if selected_dataset_id == "all":
+            datasets_to_query = list(datasets)
+            if request.POST.get("action") == "export":
+                try:
+                    export_request = signing.loads(request.POST.get("plan_token", ""), salt="dataset-query-export", max_age=3600)
+                except signing.BadSignature:
+                    error = "The export link has expired. Analyze the question again before exporting."
+                else:
+                    if (not isinstance(export_request, dict)
+                            or export_request.get("question") != question
+                            or export_request.get("dataset_ids") != [item.pk for item in datasets_to_query]):
+                        error = "The export does not match the analyzed warehouse question. Analyze it again."
+                    else:
+                        return _export_dataset_rows(datasets_to_query, export_request["plan"])
+            elif not datasets_to_query:
+                error = "No imported datasets are available in the warehouse yet."
+            else:
+                try:
+                    from types import SimpleNamespace
+                    columns = list(dict.fromkeys(column for item in datasets_to_query for column in item.columns))
+                    schema = SimpleNamespace(columns=columns)
+                    plan = plan_dataset_query(schema, question)
+                    result = execute_dataset_query(datasets_to_query, plan)
+                    result["explanation"] = plan["explanation"]
+                    result["summary"] = "Across all imported datasets: " + result["summary"]
+                    result["export_token"] = signing.dumps({"dataset_ids": [item.pk for item in datasets_to_query], "question": question, "plan": plan}, salt="dataset-query-export")
+                except DatasetQueryError as exc:
+                    error = str(exc)
+        elif selected_dataset_id:
+            dataset = (
+                WarehouseDataset.objects.filter(pk=int(selected_dataset_id)).first()
+                if selected_dataset_id.isdecimal() and len(selected_dataset_id) <= 19
+                else None
+            )
+            if dataset is None:
+                error = "Choose a valid dataset from the catalog."
+            else:
+                if request.POST.get("action") == "export":
+                    try:
+                        export_request = signing.loads(
+                            request.POST.get("plan_token", ""),
+                            salt="dataset-query-export",
+                            max_age=3600,
+                        )
+                    except signing.BadSignature:
+                        error = "The export link has expired. Analyze the question again before exporting."
+                    else:
+                        if (
+                            not isinstance(export_request, dict)
+                            or export_request.get("dataset_id") != dataset.pk
+                            or export_request.get("question") != question
+                        ):
+                            error = "The export does not match the analyzed dataset question. Analyze it again."
+                        else:
+                            return _export_dataset_rows(dataset, export_request["plan"])
+                else:
+                    try:
+                        plan = plan_dataset_query(dataset, question)
+                        result = execute_dataset_query(dataset, plan)
+                        result["explanation"] = plan["explanation"]
+                        result["export_token"] = signing.dumps(
+                            {
+                                "dataset_id": dataset.pk,
+                                "question": question,
+                                "plan": plan,
+                            },
+                            salt="dataset-query-export",
+                        )
+                    except DatasetQueryError as exc:
+                        error = str(exc)
+        else:
+            answer = answer_question(question)
     return render(
         request,
         "tnp/ask_data.html",
-        {"question": question, "answer": answer},
+        {
+            "question": question,
+            "answer": answer,
+            "error": error,
+            "result": result,
+            "datasets": datasets,
+            "selected_dataset_id": selected_dataset_id,
+            "gemini_configured": bool(getattr(settings, "GEMINI_API_KEY", "")),
+        },
     )
+
+
+def _export_dataset_rows(dataset, plan):
+    """Stream filtered source rows as CSV without loading the complete export in memory."""
+    columns = (list(dict.fromkeys(column for item in dataset for column in item.columns))
+               if isinstance(dataset, (list, tuple)) else list(dataset.columns))
+    def csv_content():
+        buffer = io.StringIO()
+        writer = csv.writer(buffer)
+        yield "\ufeff"
+        writer.writerow([
+            f"'{column}" if str(column).lstrip(" \t\r\n")[:1] in {"=", "+", "-", "@"} else column
+            for column in columns
+        ])
+        yield buffer.getvalue()
+        buffer.seek(0)
+        buffer.truncate(0)
+        for row in iter_filtered_rows(dataset, plan):
+            values = []
+            for column in columns:
+                value = row.get(column)
+                if isinstance(value, str) and value.lstrip(" \t\r\n")[:1] in {"=", "+", "-", "@"}:
+                    value = f"'{value}"
+                elif isinstance(value, (dict, list)):
+                    value = json.dumps(value, ensure_ascii=False, sort_keys=True)
+                values.append(value)
+            writer.writerow(values)
+            yield buffer.getvalue()
+            buffer.seek(0)
+            buffer.truncate(0)
+
+    response = StreamingHttpResponse(csv_content(), content_type="text/csv; charset=utf-8")
+    filename = "warehouse" if isinstance(dataset, (list, tuple)) else f"dataset-{dataset.pk}"
+    response["Content-Disposition"] = f'attachment; filename="{filename}-filtered.csv"'
+    return response
 
 
 @role_required("admin")
@@ -819,8 +970,9 @@ def dataset_catalog(request):
 def dataset_detail(request, dataset_id):
     """Show field-level quality and dimensional sync details."""
     dataset = get_object_or_404(WarehouseDataset, pk=dataset_id)
+    ai_insights = summarize_dataset_with_ai(dataset) if request.method == "POST" and request.POST.get("action") == "ai_insights" else None
     return render(
         request,
         "tnp/dataset_detail.html",
-        {"dataset": dataset, "field_profile": dataset.field_profile},
+        {"dataset": dataset, "field_profile": dataset.field_profile, "ai_insights": ai_insights},
     )

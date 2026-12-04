@@ -16,6 +16,9 @@ from tnp.models import (
     WarehouseRecord,
 )
 
+MAX_DATASET_ROWS = 100_000
+MAX_DATASET_COLUMNS = 250
+
 
 COLUMN_ALIASES = {
     "roll_number": "roll_no",
@@ -65,6 +68,73 @@ MAPPABLE_FIELDS = {
     "company_name", "industry", "location", "package_lpa",
     "package_rupees", "placement_year", "placement_status",
 }
+
+
+def suggest_header_mapping(columns):
+    """Suggest source-to-warehouse header mappings using configured AI; never send rows."""
+    import json
+    from urllib.request import Request, urlopen
+    from django.conf import settings
+
+    provider = getattr(settings, "AI_PROVIDER", "gemini").lower()
+    fields = sorted(MAPPABLE_FIELDS)
+    prompt = (
+        "Map source column headers to equivalent standard fields only when meaning is clear. "
+        "Return JSON object mapping exact source header to one standard field. Omit uncertain headers. "
+        f"Standard fields: {json.dumps(fields)}. Source headers: {json.dumps([str(c) for c in columns], ensure_ascii=False)}"
+    )
+    try:
+        if provider == "ollama":
+            base = getattr(settings, "OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/")
+            body = {"model": getattr(settings, "OLLAMA_MODEL", "llama3.2"), "prompt": prompt, "stream": False, "format": "json"}
+            request = Request(f"{base}/api/generate", data=json.dumps(body).encode(), headers={"Content-Type":"application/json"})
+            with urlopen(request, timeout=90) as response:
+                mapping = json.loads(json.loads(response.read().decode())["response"])
+        elif provider == "gemini" and getattr(settings, "GEMINI_API_KEY", ""):
+            body = {"contents":[{"parts":[{"text":prompt}]}],"generationConfig":{"responseMimeType":"application/json"}}
+            request = Request("https://generativelanguage.googleapis.com/v1beta/models/" + getattr(settings,"GEMINI_MODEL","gemini-2.5-flash") + ":generateContent", data=json.dumps(body).encode(), headers={"Content-Type":"application/json","x-goog-api-key":settings.GEMINI_API_KEY})
+            with urlopen(request, timeout=30) as response:
+                mapping = json.loads(json.loads(response.read().decode())["candidates"][0]["content"]["parts"][0]["text"])
+        else:
+            return {}
+        if not isinstance(mapping, dict): return {}
+        allowed_columns = {str(column) for column in columns}
+        candidates = [(source, target) for source, target in mapping.items()
+                      if source in allowed_columns and target in MAPPABLE_FIELDS]
+        # Do not discard every useful suggestion if the model ambiguously maps
+        # two headers to one target; omit only the conflicting target.
+        target_counts = {}
+        for _source, target in candidates:
+            target_counts[target] = target_counts.get(target, 0) + 1
+        return {source: target for source, target in candidates if target_counts[target] == 1}
+    except Exception:
+        return {}
+
+
+def summarize_dataset_with_ai(dataset):
+    """Generate plain-language dataset insights from aggregate field profiles only."""
+    import json
+    from urllib.request import Request, urlopen
+    from django.conf import settings
+    provider = getattr(settings, "AI_PROVIDER", "gemini").lower()
+    profile = dataset.field_profile
+    prompt = ("Summarize this dataset schema and aggregate quality profile. Give 3-5 concise, "
+              "evidence-based observations and useful next analyses. Do not infer individual-level facts. "
+              f"Dataset rows: {dataset.stored_rows}; fields: {json.dumps(profile, ensure_ascii=False)}")
+    try:
+        if provider == "ollama":
+            url = getattr(settings, "OLLAMA_BASE_URL", "http://localhost:11434").rstrip("/") + "/api/generate"
+            body = {"model": getattr(settings,"OLLAMA_MODEL","llama3.2"), "prompt":prompt, "stream":False}
+            request = Request(url, data=json.dumps(body).encode(), headers={"Content-Type":"application/json"})
+            with urlopen(request, timeout=120) as response: return json.loads(response.read().decode())["response"][:4000]
+        if provider == "gemini" and getattr(settings,"GEMINI_API_KEY",""):
+            url = "https://generativelanguage.googleapis.com/v1beta/models/" + getattr(settings,"GEMINI_MODEL","gemini-2.5-flash") + ":generateContent"
+            body = {"contents":[{"parts":[{"text":prompt}]}]}
+            request = Request(url, data=json.dumps(body).encode(), headers={"Content-Type":"application/json","x-goog-api-key":settings.GEMINI_API_KEY})
+            with urlopen(request, timeout=30) as response: return json.loads(response.read().decode())["candidates"][0]["content"]["parts"][0]["text"][:4000]
+    except Exception:
+        return "AI insights could not be generated. Check the configured provider and try again."
+    return "Configure AI_PROVIDER as gemini or ollama to generate insights."
 
 
 def _valid_email(value):
@@ -324,10 +394,12 @@ def _preview_quality_checks(df, opportunity_type):
                 for value in Student.objects.values_list("roll_no", flat=True)
             )
         rejected = int(len(students) - valid.sum())
+        missing_roll = int(students["roll_no"].isna().sum() + students["roll_no"].astype(str).str.strip().eq("").sum())
+        missing_name = int(students["name"].isna().sum() + students["name"].astype(str).str.strip().eq("").sum())
         checks.append({
             "status": "ready" if rejected == 0 and duplicate_student_keys == 0 else "warning",
             "label": "Student dimension",
-            "detail": f"{int(valid.sum())} of {len(students)} rows meet the student field rules; {rejected} need correction. {duplicate_student_keys} repeated roll numbers will use the first row ({conflicting_student_keys} have conflicting student details).",
+            "detail": f"{int(valid.sum())} of {len(students)} rows meet the student field rules; {rejected} will be skipped for invalid or missing required values ({missing_roll} missing roll numbers, {missing_name} missing names). {duplicate_student_keys} repeated roll numbers will use the first row ({conflicting_student_keys} have conflicting student details).",
         })
         checks.append({
             "status": "info",
@@ -349,12 +421,24 @@ def _preview_quality_checks(df, opportunity_type):
             company_valid &= df["location"].isna() | df["location"].astype(str).str.len().le(100)
         invalid_companies = int((present & ~company_valid).sum())
         valid_companies = int((present & company_valid).sum())
+        missing_company_names = int((~present).sum())
         company_keys = names.loc[present & company_valid].str.casefold()
         duplicate_company_keys = max(0, len(company_keys) - company_keys.nunique())
+        existing_company_keys = {
+            value.casefold() for value in Company.objects.values_list("company_name", flat=True)
+        }
+        unique_company_keys = set(company_keys)
+        companies_to_add = len(unique_company_keys - existing_company_keys)
+        companies_to_update = len(unique_company_keys & existing_company_keys)
         checks.append({
-            "status": "ready" if invalid_companies == 0 and duplicate_company_keys == 0 else "warning",
+            "status": "ready" if invalid_companies == 0 and duplicate_company_keys == 0 and missing_company_names == 0 else "warning",
             "label": "Company dimension",
-            "detail": f"{valid_companies} employer values meet the field limits; {invalid_companies} are too long to load and {duplicate_company_keys} repeat employer names will use the first row.",
+            "detail": f"{valid_companies} employer values meet the field limits; {missing_company_names} rows have no company name and cannot create a company, {invalid_companies} names are too long to load, and {duplicate_company_keys} repeat employer names will use the first row.",
+        })
+        checks.append({
+            "status": "info",
+            "label": "Company import impact",
+            "detail": f"Will add {companies_to_add} new companies, update {companies_to_update} existing companies, skip {missing_company_names + invalid_companies} rows with missing or invalid company values, and ignore {duplicate_company_keys} duplicate company names.",
         })
 
     year_column = "placement_year" if "placement_year" in columns else "year" if "year" in columns else None
@@ -376,6 +460,7 @@ def _preview_quality_checks(df, opportunity_type):
             packages = packages.fillna(0)
         valid = (
             placements["roll_no"].notna()
+            & placements["roll_no"].astype(str).str.strip().ne("")
             & placements["company_name"].notna()
             & placements["company_name"].astype(str).str.strip().ne("")
             & placements["company_name"].astype(str).str.len().le(150)
@@ -387,64 +472,30 @@ def _preview_quality_checks(df, opportunity_type):
         if "placement_status" in columns:
             status = placements["placement_status"].astype(str).str.strip().str.lower()
             valid &= status.isin({"placed", "yes", "true", "1", "offer accepted"})
-
-        candidate_count = int(valid.sum())
-        valid_rows = placements.loc[valid].copy()
-        valid_rows["_placement_year"] = years.loc[valid]
-        valid_rows["_roll_key"] = valid_rows["roll_no"].astype(str).str.strip().str.casefold()
-        valid_rows["_company_key"] = valid_rows["company_name"].astype(str).str.strip().str.casefold()
-        valid_rows = valid_rows.drop_duplicates(
-            subset=["_roll_key", "_company_key", "_placement_year"], keep="first"
-        )
-        rolls = valid_rows["roll_no"].astype(str).str.strip().unique().tolist()
-        database_rolls = {
-            value.casefold()
-            for value in Student.objects.values_list("roll_no", flat=True)
+        missing_roll = int((placements["roll_no"].isna() | placements["roll_no"].astype(str).str.strip().eq("")).sum())
+        eligible = placements.loc[valid].copy()
+        eligible["_placement_year"] = years.loc[valid]
+        eligible["_roll_key"] = eligible["roll_no"].astype(str).str.strip().str.casefold()
+        eligible["_company_key"] = eligible["company_name"].astype(str).str.strip().str.casefold()
+        eligible = eligible.drop_duplicates(subset=["_roll_key", "_company_key", "_placement_year"], keep="first")
+        student_keys = {value.casefold() for value in Student.objects.values_list("roll_no", flat=True)} | valid_student_rolls
+        known_student_rows = eligible[eligible["_roll_key"].isin(student_keys)]
+        candidate_keys = {
+            (row["_roll_key"], row["_company_key"], int(row["_placement_year"]), opportunity_type)
+            for _, row in known_student_rows.iterrows()
         }
-        known_rolls = set(database_rolls)
-        known_rolls.update(valid_student_rolls)
-        missing_student = int(
-            (~valid_rows["roll_no"].astype(str).str.strip().str.casefold().isin(known_rolls)).sum()
-        )
-        valid_count = len(valid_rows)
-        duplicate_keys = max(0, candidate_count - valid_count)
-        rejected_count = max(0, len(placements) - candidate_count)
-        checks.append({
-            "status": "ready" if not (rejected_count or missing_student or duplicate_keys) else "warning",
-            "label": "Placement mapping",
-            "detail": f"{valid_count - missing_student} rows match known students and employers; {missing_student} reference unknown student rolls, {duplicate_keys} repeat placement keys, and {rejected_count} are not eligible as placements (for example, no offer or required fields).",
-        })
-        eligible_rows = valid_rows.loc[
-            valid_rows["roll_no"].astype(str).str.strip().str.casefold().isin(known_rolls)
-        ]
-        existing_keys = set()
-        if database_rolls and not eligible_rows.empty:
-            eligible_rolls = set(
-                eligible_rows["roll_no"].astype(str).str.strip().str.casefold()
-            )
-            eligible_companies = set(
-                eligible_rows["company_name"].astype(str).str.strip().str.casefold()
-            )
-            placements_in_db = Placement.objects.filter(
-                placement_year__in=eligible_rows["_placement_year"].astype(int).unique().tolist(),
-                opportunity_type=opportunity_type,
-            ).select_related("student", "company")
-            existing_keys = {
-                (item.student.roll_no.casefold(), item.company.company_name.casefold(),
-                 item.placement_year, item.opportunity_type)
-                for item in placements_in_db
-                if item.student.roll_no.casefold() in eligible_rolls
-                and item.company.company_name.casefold() in eligible_companies
+        existing_placement_keys = set()
+        if candidate_keys:
+            years_in_file = {key[2] for key in candidate_keys}
+            existing_placement_keys = {
+                (p.student.roll_no.casefold(), p.company.company_name.casefold(), p.placement_year, p.opportunity_type)
+                for p in Placement.objects.filter(placement_year__in=years_in_file, opportunity_type=opportunity_type).select_related("student", "company")
+                if (p.student.roll_no.casefold(), p.company.company_name.casefold(), p.placement_year, p.opportunity_type) in candidate_keys
             }
-        incoming_keys = {
-            (str(row["roll_no"]).strip().casefold(), str(row["company_name"]).strip().casefold(),
-             int(row["_placement_year"]), opportunity_type)
-            for _, row in eligible_rows.iterrows()
-        }
         checks.append({
             "status": "info",
             "label": "Placement import impact",
-            "detail": f"Will add {len(incoming_keys - existing_keys)} placement records and refresh {len(incoming_keys & existing_keys)} existing records.",
+            "detail": f"Will add {len(candidate_keys - existing_placement_keys)} placements, update {len(candidate_keys & existing_placement_keys)} existing placements, skip {len(df) - len(known_student_rows)} rows that are invalid, missing a roll number, or reference an unknown student, and ignore {max(0, int(valid.sum()) - len(eligible))} duplicate placement rows.",
         })
     elif not checks:
         checks.append({
@@ -703,6 +754,8 @@ def load_dataset(
     source = _read_tabular_file(uploaded_file)
     if source.empty:
         raise ValueError("The uploaded file contains no data rows.")
+    if len(source) > MAX_DATASET_ROWS or len(source.columns) > MAX_DATASET_COLUMNS:
+        raise ValueError("Dataset exceeds the supported limit of 100,000 rows and 250 columns.")
 
     explicit_cohort_headers = {
         "passed_out_year", "pass_out_year", "passout_year", "passedoutyear",
@@ -763,6 +816,28 @@ def load_dataset(
         df["department"] = department
     elif "department" in df.columns:
         df["department"] = df["department"].fillna(department)
+
+    # Do not silently accept incomplete TNP-shaped files as generic imports.
+    # Arbitrary datasets with unrelated columns remain fully supported.
+    columns_present = set(df.columns)
+    student_signals = columns_present & {"roll_no", "cgpa", "year", "email"}
+    if student_signals and ("roll_no" in columns_present or "cgpa" in columns_present):
+        missing = sorted({"roll_no", "name"} - columns_present)
+        if missing:
+            raise ValueError(
+                "Student import is missing required column(s): "
+                + ", ".join(missing)
+                + ". Map the correct headers in preview before importing."
+            )
+    placement_signals = bool(columns_present & {"company_name", "package_lpa", "package_rupees", "placement_year"})
+    if placement_signals and (columns_present & {"package_lpa", "package_rupees", "placement_year"}):
+        missing = sorted({"roll_no", "company_name"} - columns_present)
+        if missing:
+            raise ValueError(
+                "Placement import is missing required column(s): "
+                + ", ".join(missing)
+                + ". Map the correct headers in preview before importing."
+            )
 
     data_domain = detect_dataset(df, opportunity_type)
     field_profile = _field_profile(df)
